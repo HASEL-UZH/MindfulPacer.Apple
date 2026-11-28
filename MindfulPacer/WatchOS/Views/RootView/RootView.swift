@@ -8,15 +8,29 @@
 import SwiftUI
 import SwiftData
 
+/// What the activity list chooses for: a reflection a reminder asked for, or one started on the Watch.
 struct ActivitySelectionInfo: Identifiable {
     let id: UUID
-    let reminderID: UUID
+    /// The reminder that asked for the reflection, nil when it was started on the Watch.
+    let reminderID: UUID?
+
+    var isManual: Bool { reminderID == nil }
+
+    static func manual() -> ActivitySelectionInfo {
+        ActivitySelectionInfo(id: UUID(), reminderID: nil)
+    }
 }
 
 @MainActor
 class NavigationManager: ObservableObject {
     @Published var pendingActivitySelection: ActivitySelectionInfo?
     init() {}
+
+    /// Opens the activity list for a new reflection. A list that is already open is kept.
+    func startManualReflection() {
+        guard pendingActivitySelection == nil else { return }
+        pendingActivitySelection = .manual()
+    }
 }
 
 extension UUID: @retroactive Identifiable {
@@ -57,7 +71,7 @@ enum WatchDesignPreview {
         let schema = Schema(CurrentScheme.models)
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true, cloudKitDatabase: .none)
         let container = try! ModelContainer(for: schema, configurations: [config])
-        if scenario != "activities-empty" {
+        if !["activities-empty", "manual-activities-empty"].contains(scenario) {
             for activity in DefaultActivityData.allActivities { container.mainContext.insert(activity) }
             try! container.mainContext.save()
         }

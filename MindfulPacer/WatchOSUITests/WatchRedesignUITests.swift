@@ -184,6 +184,44 @@ final class WatchRedesignUITests: XCTestCase {
         XCTAssertTrue(empty.buttons["watch.heartRate"].firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// Controls starts a reflection that no reminder asked for: pick an activity, or cancel without saving.
+    @MainActor
+    func testCreateReflectionFromControls() {
+        let app = launch()
+        XCTAssertTrue(app.buttons["watch.controls"].firstMatch.waitForExistence(timeout: 10))
+        app.buttons["watch.controls"].firstMatch.tap()
+        let create = app.buttons["watch.createReflection"].firstMatch
+        XCTAssertTrue(create.waitForExistence(timeout: 5))
+        shot(app, "26-controls-create-reflection")
+        create.tap()
+        XCTAssertTrue(app.buttons["watch.activity.cancel"].firstMatch.waitForExistence(timeout: 5),
+                      "Create Reflection must close Controls and open the activity list.")
+        XCTAssertFalse(app.buttons["watch.activity.later"].firstMatch.exists)
+        shot(app, "27-create-reflection-activity-picker")
+        app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Cognitive")).firstMatch.tap()
+        let reading = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Reading")).firstMatch
+        reveal(reading, in: app)
+        reading.tap()
+        XCTAssertTrue(app.buttons["watch.heartRate"].firstMatch.waitForExistence(timeout: 5))
+
+        app.buttons["watch.controls"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["watch.createReflection"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["watch.createReflection"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["watch.activity.cancel"].firstMatch.waitForExistence(timeout: 5))
+        app.buttons["watch.activity.cancel"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["watch.heartRate"].firstMatch.waitForExistence(timeout: 5))
+
+        let empty = launch("manual-activities-empty")
+        XCTAssertTrue(empty.buttons["watch.controls"].firstMatch.waitForExistence(timeout: 10))
+        empty.buttons["watch.controls"].firstMatch.tap()
+        XCTAssertTrue(empty.buttons["watch.createReflection"].firstMatch.waitForExistence(timeout: 5))
+        empty.buttons["watch.createReflection"].firstMatch.tap()
+        XCTAssertTrue(empty.buttons["watch.activity.cancel"].firstMatch.waitForExistence(timeout: 5))
+        shot(empty, "28-create-reflection-activities-not-synced")
+        empty.buttons["watch.activity.cancel"].firstMatch.tap()
+        XCTAssertTrue(empty.buttons["watch.heartRate"].firstMatch.waitForExistence(timeout: 5))
+    }
+
     @MainActor
     func testChartsAndUtilityScreens() {
         for (scenario, name) in [("heart-rate", "02-heart-rate"), ("steps", "steps"), ("single-heart-rate", "single-heart-rate")] {
