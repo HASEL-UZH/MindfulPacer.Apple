@@ -11,7 +11,7 @@ import SwiftData
 /// What the activity list chooses for: a reflection a reminder asked for, or one started on the Watch.
 struct ActivitySelectionInfo: Identifiable {
     let id: UUID
-    /// The reminder that asked for the reflection, nil when it was started on the Watch.
+    /// The reminder that asked for the reflection, nil when it was started from Controls or the complication.
     let reminderID: UUID?
 
     var isManual: Bool { reminderID == nil }
@@ -30,6 +30,12 @@ class NavigationManager: ObservableObject {
     func startManualReflection() {
         guard pendingActivitySelection == nil else { return }
         pendingActivitySelection = .manual()
+    }
+
+    /// True for the URL that the Create Reflection complication opens.
+    static func isCreateReflectionURL(_ url: URL) -> Bool {
+        url.scheme == ComplicationKeys.createReflectionURL.scheme
+            && url.host == ComplicationKeys.createReflectionURL.host
     }
 }
 

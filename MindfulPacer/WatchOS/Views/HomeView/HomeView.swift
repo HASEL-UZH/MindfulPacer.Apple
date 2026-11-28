@@ -83,6 +83,9 @@ struct HomeView: View {
             }
         }
         .onAppear { viewModel.onAppear() }
+        .onOpenURL { url in
+            if NavigationManager.isCreateReflectionURL(url) { startManualReflection() }
+        }
         .onChange(of: viewModel.selectedTab) { _, page in viewModel.didSelectTab(page) }
         .alert("Activities Unavailable", isPresented: $viewModel.showActivitiesUnavailableAlert) {
             Button("OK", role: .cancel) {}

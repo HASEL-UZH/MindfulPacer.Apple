@@ -2,7 +2,8 @@
 //  ManualReflectionTests.swift
 //  WatchOSTests
 //
-//  Tests for starting a reflection on the Watch without a reminder (#8).
+//  Tests for starting a reflection on the Watch without a reminder, from
+//  Controls or from the Create Reflection complication (#8).
 //
 
 import Foundation
@@ -41,6 +42,13 @@ struct ManualReflectionTests {
         navigation.startManualReflection()
         #expect(navigation.pendingActivitySelection?.id == reminderSelection.id)
         #expect(navigation.pendingActivitySelection?.isManual == false)
+    }
+
+    /// Only the complication's URL starts a reflection.
+    @Test func recognisesComplicationURL() {
+        #expect(NavigationManager.isCreateReflectionURL(ComplicationKeys.createReflectionURL))
+        #expect(!NavigationManager.isCreateReflectionURL(URL(string: "mindfulpacer://controls")!))
+        #expect(!NavigationManager.isCreateReflectionURL(URL(string: "https://mindfulpacer.ch")!))
     }
 
     /// Without a reminder a reflection never counts as missed, even before an activity is chosen.

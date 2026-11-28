@@ -9,6 +9,13 @@ import WidgetKit
 import SwiftUI
 
 @main
+struct MindfulPacerWidgets: WidgetBundle {
+    var body: some Widget {
+        MindfulPacerStatus()
+        CreateReflectionComplication()
+    }
+}
+
 struct MindfulPacerStatus: Widget {
     let kind: String = "MindfulPacerStatus"
 
