@@ -1,0 +1,92 @@
+{
+  "images" : [
+    {
+      "filename" : "inline-complication-en-light.png",
+      "idiom" : "universal",
+      "locale" : "en"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "inline-complication-en-dark.png",
+      "idiom" : "universal",
+      "locale" : "en"
+    },
+    {
+      "filename" : "inline-complication-de-light.png",
+      "idiom" : "universal",
+      "locale" : "de"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "inline-complication-de-dark.png",
+      "idiom" : "universal",
+      "locale" : "de"
+    },
+    {
+      "filename" : "inline-complication-fr-light.png",
+      "idiom" : "universal",
+      "locale" : "fr"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "inline-complication-fr-dark.png",
+      "idiom" : "universal",
+      "locale" : "fr"
+    },
+    {
+      "filename" : "inline-complication-it-light.png",
+      "idiom" : "universal",
+      "locale" : "it"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "inline-complication-it-dark.png",
+      "idiom" : "universal",
+      "locale" : "it"
+    },
+    {
+      "filename" : "inline-complication-es-light.png",
+      "idiom" : "universal",
+      "locale" : "es"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "inline-complication-es-dark.png",
+      "idiom" : "universal",
+      "locale" : "es"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "compression-type" : "lossy",
+    "localizable" : true
+  }
+}

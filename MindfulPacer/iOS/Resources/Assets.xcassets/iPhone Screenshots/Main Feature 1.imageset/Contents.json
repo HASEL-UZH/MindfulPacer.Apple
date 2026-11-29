@@ -1,0 +1,92 @@
+{
+  "images" : [
+    {
+      "filename" : "main-feature-1-en-light.png",
+      "idiom" : "universal",
+      "locale" : "en"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "main-feature-1-en-dark.png",
+      "idiom" : "universal",
+      "locale" : "en"
+    },
+    {
+      "filename" : "main-feature-1-de-light.png",
+      "idiom" : "universal",
+      "locale" : "de"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "main-feature-1-de-dark.png",
+      "idiom" : "universal",
+      "locale" : "de"
+    },
+    {
+      "filename" : "main-feature-1-fr-light.png",
+      "idiom" : "universal",
+      "locale" : "fr"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "main-feature-1-fr-dark.png",
+      "idiom" : "universal",
+      "locale" : "fr"
+    },
+    {
+      "filename" : "main-feature-1-it-light.png",
+      "idiom" : "universal",
+      "locale" : "it"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "main-feature-1-it-dark.png",
+      "idiom" : "universal",
+      "locale" : "it"
+    },
+    {
+      "filename" : "main-feature-1-es-light.png",
+      "idiom" : "universal",
+      "locale" : "es"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "main-feature-1-es-dark.png",
+      "idiom" : "universal",
+      "locale" : "es"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  },
+  "properties" : {
+    "compression-type" : "lossy",
+    "localizable" : true
+  }
+}
