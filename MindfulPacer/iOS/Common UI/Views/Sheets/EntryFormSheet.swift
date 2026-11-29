@@ -188,6 +188,15 @@ private extension EntryFormSheet {
 
     @ToolbarContentBuilder
     var toolbarContent: some ToolbarContent {
+        // The title shrinks instead of being cut off between the buttons, e.g. "Reflexion erstellen".
+        ToolbarItem(placement: .principal) {
+            Text(title)
+                .font(.headline)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .accessibilityAddTraits(.isHeader)
+        }
+
         ToolbarItem(placement: .cancellationAction) {
             Button("Cancel", role: .cancel) {
                 onCancel()

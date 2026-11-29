@@ -132,7 +132,10 @@ extension OnboardingView {
                                 VStack(alignment: .leading, spacing: 16) {
                                     Picker(selection: $viewModel.selectedAppleWatchComplicationTyoe) {
                                         ForEach(AppleWatchComplicationType.allCases, id: \.rawValue) { complicationType in
+                                            // Icons only: the four names do not fit next to each other in any
+                                            // language. The name of the selected type is shown below.
                                             Label(complicationType.localized, systemImage: complicationType.icon)
+                                                .labelStyle(.iconOnly)
                                                 .tag(complicationType)
                                         }
                                     } label: {
@@ -140,6 +143,11 @@ extension OnboardingView {
                                     }
                                     .pickerStyle(.segmented)
                                     .tint(.accent)
+
+                                    Text(viewModel.selectedAppleWatchComplicationTyoe.localized)
+                                        .font(.subheadline.weight(.semibold))
+                                        .frame(maxWidth: .infinity, alignment: .center)
+                                        .accessibilityHidden(true)
                                     
                                     Image(viewModel.selectedAppleWatchComplicationTyoe.image)
                                         .resizable()
