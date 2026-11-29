@@ -18,13 +18,13 @@ enum RoadmapFetchError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .noInternetConnection:
-            return "No internet connection. Please check your Wi-Fi or cellular network."
+            return String(localized: "No internet connection. Please check your Wi-Fi or cellular network.")
         case .serverError:
-            return "Unable to fetch the roadmap. Please try again later."
+            return String(localized: "Unable to fetch the roadmap. Please try again later.")
         case .decodingError:
-            return "Failed to decode the roadmap data."
+            return String(localized: "Failed to decode the roadmap data.")
         case .unknownError:
-            return "An unknown error occurred. Please try again."
+            return String(localized: "An unknown error occurred. Please try again.")
         }
     }
 }

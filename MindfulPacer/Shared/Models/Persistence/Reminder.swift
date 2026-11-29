@@ -65,7 +65,7 @@ extension SchemaV1 {
 }
 
 /// A duration in one unit, abbreviated in the user's language: "5 min" and "24 hr" in English.
-private func abbreviatedDuration(_ seconds: TimeInterval, in unit: Duration.UnitsFormatStyle.Unit) -> String {
+func abbreviatedDuration(_ seconds: TimeInterval, in unit: Duration.UnitsFormatStyle.Unit) -> String {
     Duration.seconds(seconds).formatted(.units(allowed: [unit], width: .abbreviated))
 }
 

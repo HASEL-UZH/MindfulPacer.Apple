@@ -28,7 +28,7 @@ extension CreateReminderView {
                     .listRowSeparator(.hidden)
                 } header: {
                     ReminderCreationListHero(
-                        title: "Choose the Interval",
+                        title: String(localized: "Choose the Interval"),
                         systemImage: viewModel.selectedInterval?.icon ?? "timer",
                         tint: Color("BrandPrimary")
                     )
@@ -63,7 +63,7 @@ extension CreateReminderView {
         @ViewBuilder
         private var intervalSelectionList: some View {
             if viewModel.validIntervals.isEmpty {
-                InfoBox(text: "Select a measurement type to see the available intervals.")
+                InfoBox(text: String(localized: "Select a measurement type to see the available intervals."))
             } else {
                 ForEach(viewModel.validIntervals, id: \.self) { interval in
                     ReminderCreationSelectionRow(

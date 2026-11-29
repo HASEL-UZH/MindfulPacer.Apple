@@ -331,7 +331,7 @@ extension HomeView {
                 }
 
                 ExpandableMetadataChipButton(
-                    title: "Crash",
+                    title: String(localized: "Crash"),
                     systemImage: "exclamationmark.triangle.fill",
                     isActive: reflection.didTriggerCrash,
                     tint: .red
