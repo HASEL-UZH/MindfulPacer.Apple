@@ -256,7 +256,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@"
+            "value" : "%1$@\n%2$@"
           }
         },
         "en" : {
@@ -1096,7 +1096,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. **Drücke lange** auf das Zifferblatt und tippe auf **Konfigurieren**.\n2. Wische nach links zum Bildschirm **Komplikationen**.\n3. Tippe auf einen Slot, scrolle dann zu **MindfulPacer** und wähle **Monitoring Status**."
+            "value" : "1. **Drücke lange** auf das Zifferblatt und tippe auf **Konfigurieren**.\n2. Wische nach links zum Bildschirm **Komplikationen**.\n3. Tippe auf einen Slot, scrolle dann zu **MindfulPacer** und wähle **Monitoring-Status**."
           }
         },
         "es" : {
@@ -1108,13 +1108,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. **Appuyez longuement** sur votre cadran et touchez **Modifier**.\n2. Balayez vers la gauche jusqu'à l'écran **Complications**.\n3. Touchez un emplacement, faites défiler jusqu'à **MindfulPacer** et sélectionnez **Monitoring Status**."
+            "value" : "1. **Appuyez longuement** sur votre cadran et touchez **Modifier**.\n2. Balayez vers la gauche jusqu'à l'écran **Complications**.\n3. Touchez un emplacement, faites défiler jusqu'à **MindfulPacer** et sélectionnez **État du monitoring**."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. **Tieni premuto** il quadrante e tocca **Modifica**.\n2. Scorri a sinistra fino alla schermata **Complicazioni**.\n3. Tocca uno slot, poi scorri fino a **MindfulPacer** e seleziona **Monitoring Status**."
+            "value" : "1. **Tieni premuto** il quadrante e tocca **Modifica**.\n2. Scorri a sinistra fino alla schermata **Complicazioni**.\n3. Tocca uno slot, poi scorri fino a **MindfulPacer** e seleziona **Stato del monitoraggio**."
           }
         }
       }
@@ -1295,7 +1295,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. Öffne die Watch App auf deinem iPhone.\n2. Tippe unten auf „Meine Watch“.\n3. Scrolle nach unten und tippe auf „Aktivität“.\n4. Deaktiviere „Erinnerungen zum Stehen“."
+            "value" : "1. Öffne die Watch-App auf deinem iPhone.\n2. Tippe unten auf „Meine Watch“.\n3. Scrolle nach unten und tippe auf „Aktivität“.\n4. Deaktiviere „Erinnerungen zum Stehen“."
           }
         },
         "es" : {
@@ -1323,7 +1323,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : " 1. Öffne die Watch App auf deinem iPhone.\n2. Tippe  auf „Meine Watch“.\n3. Tippe auf „Mitteilungen“.\n4. Wähle „Aktivität“.\n5. Schalte „Mitteilungen zu Aktivitäten“ aus."
+            "value" : "1. Öffne die Watch-App auf deinem iPhone.\n2. Tippe auf „Meine Watch“.\n3. Tippe auf „Mitteilungen“.\n4. Wähle „Aktivität“.\n5. Schalte „Mitteilungen zu Aktivitäten“ aus."
           }
         },
         "es" : {
@@ -1663,7 +1663,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein sanfter Anstoß zum Innehalten."
+            "value" : "Ein sanfter Anstoss zum Innehalten."
           }
         },
         "es" : {
@@ -4595,7 +4595,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließen"
+            "value" : "Schliessen"
           }
         },
         "es" : {
@@ -7142,7 +7142,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Energie- und Aktvitätsmanagement"
+            "value" : "Energie- und Aktivitätsmanagement"
           }
         },
         "es" : {
@@ -8675,7 +8675,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comment te sens-tu ?"
+            "value" : "Comment vous sentez-vous ?"
           }
         },
         "it" : {
@@ -9145,7 +9145,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installation auf der Apple Watch\n"
+            "value" : "Installation auf der Apple Watch"
           }
         },
         "es" : {
@@ -9460,7 +9460,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App im Vordergrund verbraucht mehr Akku. Die Überwachung kann weiterlaufen, wenn du dein Handgelenk senkst."
+            "value" : "Die App im Vordergrund verbraucht mehr Akku. Das Monitoring kann weiterlaufen, wenn du dein Handgelenk senkst."
           }
         },
         "en" : {
@@ -9472,13 +9472,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantener la app en primer plano consume más batería. La monitorización puede continuar al bajar la muñeca."
+            "value" : "Mantener la app en primer plano consume más batería. El monitoreo puede continuar al bajar la muñeca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garder l’app au premier plan consomme plus de batterie. Le suivi peut continuer lorsque vous baissez le poignet."
+            "value" : "Garder l’app au premier plan consomme plus de batterie. Le monitoring peut continuer lorsque vous baissez le poignet."
           }
         },
         "it" : {
@@ -10140,7 +10140,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fais une place à la réflexion avec des rappels adaptés à ta journée."
+            "value" : "Faites de la place à la réflexion avec des rappels adaptés à votre journée."
           }
         },
         "it" : {
@@ -10962,7 +10962,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MindfulPacer ist kein medizinisches Produkt und bietet keine medizinischen Dienstleistungen wie Diagnose, Heilung, Linderung, Vorbeugung oder Behandlung einer Krankheit oder eines medizinischen Zustands. MindfulPacer ist kein Ersatz für die Behandlung durch medizinische Fachkräfte. Du solltest immer einen Arzt oder Ärztin konsultieren, bevor du medizinische Entscheidungen triffst."
+            "value" : "MindfulPacer ist ein Spin-off-Projekt der Universität Zürich, entwickelt vom Human Aspects of Software Engineering Lab.\n\nMindfulPacer ist kein medizinisches Produkt und bietet keine medizinischen Dienstleistungen wie Diagnose, Heilung, Linderung, Vorbeugung oder Behandlung einer Krankheit oder eines medizinischen Zustands. MindfulPacer ist kein Ersatz für die Behandlung durch medizinische Fachkräfte. Du solltest immer einen Arzt oder Ärztin konsultieren, bevor du medizinische Entscheidungen triffst."
           }
         },
         "es" : {
@@ -11178,7 +11178,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendientes"
+            "value" : "Perdidas"
           }
         },
         "fr" : {
@@ -11190,7 +11190,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perse"
+            "value" : "Mancate"
           }
         }
       }
@@ -12263,7 +12263,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Reflektionen entsprechen nicht den aktuellen Filterkriterien."
+            "value" : "Keine Reflexionen entsprechen deinen aktuellen Filterkriterien."
           }
         },
         "es" : {
@@ -12943,7 +12943,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Observe ce que tu ressens, une réflexion à la fois."
+            "value" : "Observez ce que vous ressentez, une réflexion à la fois."
           }
         },
         "it" : {
@@ -13198,7 +13198,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre MindfulPacer en tu iPhone para revisar tus reflexiones pendientes."
+            "value" : "Abre MindfulPacer en tu iPhone para revisar tus reflexiones perdidas."
           }
         },
         "fr" : {
@@ -13491,7 +13491,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Außerhalb des Bereichs"
+            "value" : "Ausserhalb des Bereichs"
           }
         },
         "es" : {
@@ -13604,7 +13604,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überwachung pausieren"
+            "value" : "Monitoring pausieren"
           }
         },
         "en" : {
@@ -13616,13 +13616,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pausar monitorización"
+            "value" : "Pausar monitoreo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mettre le suivi en pause"
+            "value" : "Mettre le monitoring en pause"
           }
         },
         "it" : {
@@ -14190,7 +14190,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte wähle aus, in welchem Modus du MindfulPacer verwenden möchtest. Du kannst den Modus in den Einstellungen jederzeit ändern. "
+            "value" : "Bitte wähle aus, in welchem Modus du MindfulPacer verwenden möchtest. Du kannst den Modus in den Einstellungen jederzeit ändern."
           }
         },
         "es" : {
@@ -15568,7 +15568,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überwachung fortsetzen"
+            "value" : "Monitoring fortsetzen"
           }
         },
         "en" : {
@@ -15580,13 +15580,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reanudar monitorización"
+            "value" : "Reanudar monitoreo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprendre le suivi"
+            "value" : "Reprendre le monitoring"
           }
         },
         "it" : {
@@ -15603,7 +15603,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze die Überwachung unter Steuerung fort, um neue Messwerte zu erfassen."
+            "value" : "Setze das Monitoring unter Steuerung fort, um neue Messwerte zu erfassen."
           }
         },
         "en" : {
@@ -15615,13 +15615,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reanuda la monitorización desde Controles para obtener nuevas lecturas."
+            "value" : "Reanuda el monitoreo desde Controles para obtener nuevas lecturas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprenez le suivi depuis Commandes pour recueillir de nouvelles mesures."
+            "value" : "Reprenez le monitoring depuis Commandes pour recueillir de nouvelles mesures."
           }
         },
         "it" : {
@@ -16007,7 +16007,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sehe den Status deines Monitoring auf einen Blick mit einer Komplikation."
+            "value" : "Sieh den Status deines Monitorings auf einen Blick mit einer Komplikation."
           }
         },
         "es" : {
@@ -16441,7 +16441,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze einen Schwellenwert, der eine Erinnerung auslöst, wenn er für ein bestimmtes Intervall erreicht wird. Bitte wenden Sie sich an Ihren Arzt oder Therapeuten, wenn Sie unsicher sind, welchen Schwellenwert Sie festlegen sollen."
+            "value" : "Setze einen Schwellenwert, der eine Erinnerung auslöst, wenn er für ein bestimmtes Intervall erreicht wird. Wende dich an deine medizinische Fachperson, wenn du unsicher bist, welchen Schwellenwert du festlegen sollst."
           }
         },
         "es" : {
@@ -17090,7 +17090,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortieren"
+            "value" : "Sortierung"
           }
         },
         "es" : {
@@ -17554,7 +17554,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unteraktivität"
+            "value" : "Unteraktivitäten"
           }
         },
         "es" : {
@@ -18105,7 +18105,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prends un moment pour réfléchir à ta journée."
+            "value" : "Prenez un moment pour réfléchir à votre journée."
           }
         },
         "it" : {
@@ -19437,7 +19437,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um \"iPhone + Apple Watch\" zu nutzen, installiere zuerst die MindfulPacer Watch app und richte diese ein. "
+            "value" : "Um „iPhone + Apple Watch“ zu nutzen, installiere zuerst die MindfulPacer Watch-App und richte sie ein."
           }
         },
         "es" : {
@@ -19477,7 +19477,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "aujourd'hui"
+            "value" : "auj."
           }
         },
         "it" : {
@@ -20845,7 +20845,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : " Visuelle Korrelation von Aktivitäten, Energieniveaus und Reflexionen"
+            "value" : "Visuelle Korrelation von Aktivitäten, Energieniveaus und Reflexionen"
           }
         },
         "es" : {
@@ -21161,7 +21161,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir benötigen die Health-Berechtigung, um Schritte und die Herzfrequenz auszulesen.\n"
+            "value" : "Wir benötigen die Health-Berechtigung, um Schritte und die Herzfrequenz auszulesen."
           }
         },
         "es" : {
@@ -21221,7 +21221,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trage deine Watch eng anliegend. Während der Überwachung erscheinen hier neue Messwerte."
+            "value" : "Trage deine Watch eng anliegend. Während des Monitorings erscheinen hier neue Messwerte."
           }
         },
         "en" : {
@@ -21233,13 +21233,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lleva el Watch bien ajustado. Las nuevas lecturas aparecerán aquí mientras la monitorización esté activa."
+            "value" : "Lleva el Watch bien ajustado. Las nuevas lecturas aparecerán aquí mientras el monitoreo esté activo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Portez votre Watch bien ajustée. De nouvelles mesures apparaîtront ici pendant le suivi."
+            "value" : "Portez votre Watch bien ajustée. De nouvelles mesures apparaîtront ici pendant le monitoring."
           }
         },
         "it" : {
@@ -21865,7 +21865,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei weiteren Fragen kannst du dich an folgende E-Mail-Adresse wenden: **support@mindfulpacer.ch**\n"
+            "value" : "Bei weiteren Fragen kannst du dich an folgende E-Mail-Adresse wenden: **support@mindfulpacer.ch**"
           }
         },
         "es" : {
@@ -21982,7 +21982,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast keine verpassten Reflexionen. "
+            "value" : "Du hast keine verpassten Reflexionen."
           }
         },
         "es" : {
@@ -22125,7 +22125,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast keine Reflexionen erstellt. "
+            "value" : "Du hast keine Reflexionen erstellt."
           }
         },
         "es" : {
@@ -22269,7 +22269,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Apple Watch ist nicht mit diesem iPhone gekoppelt.\n"
+            "value" : "Deine Apple Watch ist nicht mit diesem iPhone gekoppelt."
           }
         },
         "es" : {
