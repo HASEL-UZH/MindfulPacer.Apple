@@ -301,9 +301,6 @@ class HomeViewModel {
         heartRateSamples = Services.shared.monitorService.recentHeartRateSamples
         Services.shared.systemDelegate.configure()
         
-        let reminders = fetchReminders()
-        Services.shared.monitorService.configure(reminders: reminders)
-        
         Task {
             let isAuthorized = try await Services.shared.monitorService.requestAuthorization()
             guard isAuthorized else {
@@ -321,48 +318,36 @@ class HomeViewModel {
         fetchMissedReflections()
     }
     
-    private func fetchReminders() -> [Reminder] {
-        do {
-            let descriptor = FetchDescriptor<Reminder>(sortBy: [SortDescriptor(\.threshold, order: .reverse)])
-            let reminders = try modelContext.fetch(descriptor)
-            
-            let groupedReminders = Dictionary(grouping: reminders) { $0.measurementType }
-            
-            let sortedKeys = groupedReminders.keys.sorted { lhs, rhs in
-                if lhs == .heartRate {
-                    return true
-                } else if rhs == .heartRate {
-                    return false
-                } else {
-                    return lhs.rawValue < rhs.rawValue
-                }
-            }
-            
-            return sortedKeys.flatMap { key in
-                groupedReminders[key]?.sorted(by: { $0.threshold > $1.threshold }) ?? []
-            }
-        } catch {
-            print("DEBUG: Could not fetch Reminders: \(error.localizedDescription)")
-            return []
-        }
-    }
-    
     func requestCreateReflectionOnPhone() {
         Services.shared.systemDelegate.requestCreateReflectionOnPhone()
     }
     
+    var monitoringControlAction: MonitoringControlAction {
+        MonitoringControlAction(isSessionActive: isMonitoring, isManuallyPaused: isManuallyPaused)
+    }
+
     func togglePauseResume() {
+        let action = monitoringControlAction
         guard usesLiveServices else {
-            isManuallyPaused.toggle()
-            isMonitoring = !isManuallyPaused
-            statusMessage = isManuallyPaused ? .paused : .monitoring
+            isManuallyPaused = !action.startsMonitoring
+            isMonitoring = action.startsMonitoring
+            statusMessage = action.startsMonitoring ? .monitoring : .paused
             return
         }
-        if isManuallyPaused {
-            Services.shared.monitorService.resumeMonitoring()
-        } else {
+        switch action {
+        case .pause:
             Services.shared.monitorService.pauseMonitoring()
+        case .resume:
+            Services.shared.monitorService.resumeMonitoring()
+        case .restart:
+            Services.shared.monitorService.restartMonitoring()
         }
+    }
+
+    /// Monitoring can stop while the app is in the background, so re-check it whenever the app becomes active.
+    func refreshMonitoringState() {
+        guard usesLiveServices else { return }
+        Services.shared.monitorService.refreshState()
     }
     
     func didSelectTab(_ tab: HomePage) {

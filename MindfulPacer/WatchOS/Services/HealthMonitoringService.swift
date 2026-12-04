@@ -9,6 +9,7 @@ import UserNotifications
 import Combine
 import SwiftUI
 import CoreData
+import SwiftData
 import WidgetKit
 
 // MARK: - StatusMessage
@@ -115,7 +116,58 @@ public struct AlertRule: Identifiable, Sendable, Equatable {
     var notificationSent: Bool = false
 }
 
+/// What the monitoring button in Controls does for the current state.
+/// There is always an action, so the button can never be a dead end.
+enum MonitoringControlAction: Equatable {
+    case pause
+    case resume
+    /// Monitoring is neither running nor paused, e.g. after the system ended the workout.
+    case restart
+
+    init(isSessionActive: Bool, isManuallyPaused: Bool) {
+        if isManuallyPaused {
+            self = .resume
+        } else if isSessionActive {
+            self = .pause
+        } else {
+            self = .restart
+        }
+    }
+
+    var startsMonitoring: Bool { self != .pause }
+}
+
 extension AlertRule {
+    init(reminder: Reminder) {
+        let threshold = Double(reminder.threshold)
+        self.init(
+            id: reminder.id,
+            alertID: nil,
+            measurementType: reminder.measurementType,
+            reminderType: reminder.reminderType,
+            ruleType: reminder.measurementType == .heartRate ? .heartRate(threshold: threshold) : .steps(threshold: threshold),
+            duration: reminder.interval.timeInterval,
+            alertMessage: reminder.triggerSummary,
+            interval: reminder.interval
+        )
+    }
+
+    /// Rules for the reminders currently in the store: heart rate first, then by descending threshold.
+    /// Rules are value snapshots, so nothing keeps a reference to a reminder that is deleted later.
+    @MainActor
+    static func currentRules(in context: ModelContext) throws -> [AlertRule] {
+        try context.fetch(FetchDescriptor<Reminder>())
+            .sorted { lhs, rhs in
+                guard lhs.measurementType == rhs.measurementType else {
+                    if lhs.measurementType == .heartRate { return true }
+                    if rhs.measurementType == .heartRate { return false }
+                    return lhs.measurementType.rawValue < rhs.measurementType.rawValue
+                }
+                return lhs.threshold > rhs.threshold
+            }
+            .map(AlertRule.init(reminder:))
+    }
+
     var highlightRule: ReminderHighlightState.Rule {
         let threshold: Double
         switch ruleType {
@@ -165,11 +217,15 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     private var isStartingWorkoutSession = false
     private var isEndingWorkoutSession = false
     private var isCheckingRecoveredWorkoutSession = false
+    private var lastAutomaticRestart: Date?
+    /// Counts start attempts, so an attempt whose session already ended cannot change newer state.
+    private var workoutStartAttempt = 0
     private var monitoringIntent: MonitoringIntent = .active
 
     var isAppInForeground: Bool = true
 
-    private var reminders: [Reminder] = []
+    private lazy var modelContext: ModelContext = ModelContainer.prod.mainContext
+    private var reminderSyncTask: Task<Void, Never>?
     private var cancellables = Set<AnyCancellable>()
     private var stepsTimer: DispatchSourceTimer?
     private var complicationHeartbeat: DispatchSourceTimer?
@@ -211,7 +267,9 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     // MARK: - CloudKit change handling (debounced)
 
     private func subscribeToCloudKitChanges() {
-        NotificationCenter.default.publisher(for: NSPersistentCloudKitContainer.eventChangedNotification)
+        let center = NotificationCenter.default
+        center.publisher(for: NSPersistentCloudKitContainer.eventChangedNotification)
+            .merge(with: center.publisher(for: .NSPersistentStoreRemoteChange))
             .debounce(for: .milliseconds(400), scheduler: DispatchQueue.main)
             .sink { [weak self] _ in
                 guard let self else { return }
@@ -219,9 +277,20 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
             }
             .store(in: &cancellables)
     }
-    
-    func configure(reminders: [Reminder]) {
-        self.reminders = reminders
+
+    /// The iPhone announces a reminder change before iCloud has delivered it to the Watch.
+    /// Re-read the store a few times, so the change appears even when no store notification
+    /// arrives and the status cannot stay on "Syncing...".
+    func remindersChangedOnPhone() {
+        statusMessage = .syncing
+        reminderSyncTask?.cancel()
+        reminderSyncTask = Task { [weak self] in
+            for delay in [2, 5, 15] {
+                try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled else { return }
+                self?.refreshState()
+            }
+        }
     }
     
     // MARK: - State refresh
@@ -242,34 +311,19 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     }
     
     private func rebuildRulesPreservingState() -> Bool {
-        var next: [AlertRule] = []
-        next.reserveCapacity(reminders.count)
-
-        for rem in reminders {
-            let newRuleType: RuleType = (rem.measurementType == .heartRate)
-                ? .heartRate(threshold: Double(rem.threshold))
-                : .steps(threshold: Double(rem.threshold))
-
-            let newRule = AlertRule(
-                id: rem.id,
-                alertID: nil,
-                measurementType: rem.measurementType,
-                reminderType: rem.reminderType,
-                ruleType: newRuleType,
-                duration: rem.interval.timeInterval,
-                alertMessage: rem.triggerSummary,
-                interval: rem.interval
-            )
-
-            next.append(newRule)
-
-            if runtimeByRuleID[rem.id] == nil {
-                runtimeByRuleID[rem.id] = RuleRuntimeState()
-            }
+        // Read the store on every refresh, so reminders created, edited or deleted on the iPhone
+        // take effect without relaunching the app. A failed read keeps the current rules.
+        guard let next = try? AlertRule.currentRules(in: modelContext) else {
+            return !activeRules.isEmpty
         }
 
-        let validIDs = Set(next.map(\.id))
-        runtimeByRuleID = runtimeByRuleID.filter { validIDs.contains($0.key) }
+        var runtime: [UUID: RuleRuntimeState] = [:]
+        for rule in next {
+            let isUnchanged = activeRules.contains { rulesConfigEqual(lhs: $0, rhs: rule) }
+            // An edited reminder starts fresh, so progress towards the old threshold cannot trigger the new one.
+            runtime[rule.id] = isUnchanged ? (runtimeByRuleID[rule.id] ?? RuleRuntimeState()) : RuleRuntimeState()
+        }
+        runtimeByRuleID = runtime
 
         if next != activeRules {
             activeRules = next
@@ -327,11 +381,14 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     }
 
     private func startWorkoutSession() {
+        discardEndedWorkoutSessionIfNeeded()
         guard workoutSession == nil else { return }
         guard !isStartingWorkoutSession, !isEndingWorkoutSession, !isCheckingRecoveredWorkoutSession else { return }
         guard monitoringIntent == .active, !isManuallyPaused else { return }
 
         isStartingWorkoutSession = true
+        workoutStartAttempt += 1
+        let attempt = workoutStartAttempt
 
         Task {
             var pendingSession: HKWorkoutSession?
@@ -339,6 +396,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
 
             do {
                 let isAuthorized = try await requestAuthorization()
+                guard attempt == workoutStartAttempt else { return }
                 guard isAuthorized else {
                     isStartingWorkoutSession = false
                     statusMessage = .permissionDenied
@@ -366,6 +424,8 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
 
                 session.startActivity(with: Date())
                 try await builder.beginCollection(at: Date())
+                // The session ended or failed while it was starting and was already cleaned up.
+                guard attempt == workoutStartAttempt else { return }
                 guard monitoringIntent == .active, !isManuallyPaused else {
                     isStartingWorkoutSession = false
                     discardAndEndUnsavedWorkoutSession(session: session, builder: builder)
@@ -386,6 +446,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                 writeComplicationState(.active)
                 WidgetCenter.shared.reloadTimelines(ofKind: "MindfulPacerStatus")
             } catch {
+                guard attempt == workoutStartAttempt else { return }
                 if pendingSession != nil || pendingBuilder != nil {
                     discardAndEndUnsavedWorkoutSession(session: pendingSession, builder: pendingBuilder)
                     if self.workoutSession === pendingSession {
@@ -462,6 +523,73 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
         }
 
         session.delegate = nil
+    }
+
+    // MARK: - Sessions ended outside the app
+
+    /// The system can end or fail a workout the app did not stop itself, for example while the Watch charges.
+    /// Keeping that dead session makes `startWorkoutSession()` return early forever, which left monitoring
+    /// stuck in "Not Monitoring" until the app was relaunched.
+    private func handleSessionEndedOutsideApp(sessionID: ObjectIdentifier) {
+        guard let session = workoutSession, ObjectIdentifier(session) == sessionID else { return }
+        guard !isEndingWorkoutSession else { return }
+
+        if isStartingWorkoutSession {
+            // This session was still starting. Invalidate that attempt so it cannot mark monitoring active.
+            workoutStartAttempt += 1
+            isStartingWorkoutSession = false
+        }
+
+        let builder = workoutBuilder
+        stopStepsTimer()
+        stopComplicationHeartbeat()
+        isSessionActive = false
+        clearWidgetHighlights()
+        heartRate = 0
+        discardAndEndUnsavedWorkoutSession(session: session, builder: builder)
+        workoutSession = nil
+        workoutBuilder = nil
+
+        guard monitoringIntent == .active, !isManuallyPaused else {
+            if monitoringIntent == .paused {
+                statusMessage = .paused
+                writeComplicationState(.paused)
+            }
+            return
+        }
+
+        statusMessage = .notMonitoring
+        writeComplicationState(.inactive)
+        restartAfterUnexpectedEnd()
+    }
+
+    /// At most one automatic attempt per minute, so a workout the system keeps ending cannot cause a restart loop.
+    /// If the attempt is not possible right now, the next app activation or the Controls button starts it.
+    private func restartAfterUnexpectedEnd() {
+        let now = Date()
+        if let last = lastAutomaticRestart, now.timeIntervalSince(last) < 60 { return }
+        lastAutomaticRestart = now
+        startWorkoutSession()
+    }
+
+    /// A session that already ended can never run again; holding on to it would block every later start.
+    private func discardEndedWorkoutSessionIfNeeded() {
+        guard !isStartingWorkoutSession, !isEndingWorkoutSession,
+              let session = workoutSession,
+              session.state == .ended || session.state == .stopped else { return }
+
+        discardAndEndUnsavedWorkoutSession(session: session, builder: workoutBuilder)
+        workoutSession = nil
+        workoutBuilder = nil
+        isSessionActive = false
+    }
+
+    /// Starts monitoring again when it is neither running nor paused. Called from Controls and on app activation.
+    func restartMonitoring() {
+        guard !isSessionActive else { return }
+        setMonitoringIntent(.active)
+        lastAutomaticRestart = nil
+        refreshState()
     }
 
     private func endRecoveredWorkoutSession(_ session: HKWorkoutSession) {
@@ -571,6 +699,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
         }
     }
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didChangeTo toState: HKWorkoutSessionState, from fromState: HKWorkoutSessionState, date: Date) {
+        let sessionID = ObjectIdentifier(workoutSession)
         Task { @MainActor in
             // Only update complication if the state change wasn't triggered by user (manual pause/resume)
             // This handles system-triggered pauses (wrist down, app backgrounded, etc.)
@@ -586,15 +715,23 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                     self.stopComplicationHeartbeat()
                 }
             case .stopped, .ended:
+                // A session that was already replaced must not change the state of its successor.
+                guard let current = self.workoutSession, ObjectIdentifier(current) == sessionID else { return }
                 self.isSessionActive = false
                 self.writeComplicationState(self.monitoringIntent == .paused ? .paused : .inactive)
                 self.stopComplicationHeartbeat()
+                self.handleSessionEndedOutsideApp(sessionID: sessionID)
             default:
                 break
             }
         }
     }
-    nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {}
+    nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
+        let sessionID = ObjectIdentifier(workoutSession)
+        Task { @MainActor in
+            self.handleSessionEndedOutsideApp(sessionID: sessionID)
+        }
+    }
     nonisolated func workoutBuilderDidCollectEvent(_ workoutBuilder: HKLiveWorkoutBuilder) {}
 
     // MARK: - Steps timer
