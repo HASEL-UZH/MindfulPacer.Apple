@@ -137,6 +137,28 @@ enum MonitoringControlAction: Equatable {
     var startsMonitoring: Bool { self != .pause }
 }
 
+/// What happens to a workout that watchOS kept running while the app was not, for example after a crash
+/// or after the system ended the app to free memory.
+enum RecoveredWorkoutAction: Equatable {
+    /// Monitoring was on: carry on in the recovered workout.
+    case continueMonitoring
+    /// Monitoring was paused, another workout already runs, or the recovered one can no longer run.
+    case end
+
+    init(wantsMonitoring: Bool, hasOtherSession: Bool, sessionState: HKWorkoutSessionState) {
+        guard wantsMonitoring, !hasOtherSession else {
+            self = .end
+            return
+        }
+        switch sessionState {
+        case .running, .paused:
+            self = .continueMonitoring
+        default:
+            self = .end
+        }
+    }
+}
+
 extension AlertRule {
     init(reminder: Reminder) {
         let threshold = Double(reminder.threshold)
@@ -594,6 +616,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
         refreshState()
     }
 
+    /// Ends a recovered workout that monitoring cannot carry on: monitoring was paused, or the workout no longer runs.
     private func endRecoveredWorkoutSession(_ session: HKWorkoutSession) {
         let builder = session.associatedWorkoutBuilder()
         session.delegate = self
@@ -602,39 +625,70 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
 
         Task {
             discardAndEndUnsavedWorkoutSession(session: session, builder: builder)
-            if self.workoutSession === session {
-                self.workoutSession = nil
-            }
-            if self.workoutBuilder === builder {
-                self.workoutBuilder = nil
-            }
+            self.isCheckingRecoveredWorkoutSession = false
+
+            // A workout this process started in the meantime keeps running untouched.
+            guard self.workoutSession == nil, !self.isStartingWorkoutSession else { return }
+
             self.isSessionActive = false
             self.clearWidgetHighlights()
             self.heartRate = 0
-            self.statusMessage = .paused
-            self.isCheckingRecoveredWorkoutSession = false
             self.stopStepsTimer()
             self.stopComplicationHeartbeat()
-            self.writeComplicationState(.paused)
+
+            if self.monitoringIntent == .active, !self.isManuallyPaused {
+                // Monitoring was on, but the recovered workout could not go on: start a fresh one.
+                self.writeComplicationState(.inactive)
+                self.refreshState()
+            } else {
+                self.statusMessage = self.monitoringIntent == .paused ? .paused : .notMonitoring
+                self.writeComplicationState(self.monitoringIntent == .paused ? .paused : .inactive)
+            }
             WidgetCenter.shared.reloadTimelines(ofKind: "MindfulPacerStatus")
         }
     }
 
+    /// Carries on monitoring in the workout that watchOS kept running while the app was not.
+    /// HealthKit hands back a new session object, so its builder needs the data source and delegates again.
+    private func continueRecoveredWorkoutSession(_ session: HKWorkoutSession) {
+        let builder = session.associatedWorkoutBuilder()
+        session.delegate = self
+        builder.delegate = self
+        builder.dataSource = HKLiveWorkoutDataSource(
+            healthStore: healthStore,
+            workoutConfiguration: session.workoutConfiguration
+        )
+
+        workoutSession = session
+        workoutBuilder = builder
+        if session.state == .paused {
+            session.resume()
+        }
+
+        isCheckingRecoveredWorkoutSession = false
+        isSessionActive = true
+        statusMessage = .monitoring
+        startComplicationHeartbeat()
+        startStepsTimer()
+        writeComplicationState(.active)
+        refreshState()
+        Task { await refreshStepHighlights() }
+    }
+
+    /// watchOS relaunches the app with its workout still running after the app was ended: a crash, the system
+    /// freeing memory, or an app update. That says nothing about what the person wants, so the saved monitoring
+    /// intent decides. Pausing here used to turn every relaunch into "Monitoring Paused", which stopped the reminders.
     func handleActiveWorkoutRecovery() {
-        recoverActiveWorkoutSessionForTeardown(pauseImmediately: true)
+        recoverActiveWorkoutSession()
     }
 
     func checkForRecoveredWorkoutSessionOnLaunch() {
-        recoverActiveWorkoutSessionForTeardown(pauseImmediately: false)
+        recoverActiveWorkoutSession()
     }
 
-    private func recoverActiveWorkoutSessionForTeardown(pauseImmediately: Bool) {
+    private func recoverActiveWorkoutSession() {
         guard !isCheckingRecoveredWorkoutSession else { return }
         isCheckingRecoveredWorkoutSession = true
-
-        if pauseImmediately {
-            stopCurrentWorkoutForRecovery()
-        }
 
         healthStore.recoverActiveWorkoutSession { [weak self] session, _ in
             Task { @MainActor in
@@ -646,27 +700,24 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                     return
                 }
 
-                self.setMonitoringIntent(.paused)
-                self.stopCurrentWorkoutForRecovery()
-                self.endRecoveredWorkoutSession(session)
+                // The session this process already runs needs nothing.
+                if let current = self.workoutSession, current === session {
+                    self.isCheckingRecoveredWorkoutSession = false
+                    return
+                }
+
+                let action = RecoveredWorkoutAction(
+                    wantsMonitoring: self.monitoringIntent == .active && !self.isManuallyPaused,
+                    hasOtherSession: self.workoutSession != nil || self.isStartingWorkoutSession,
+                    sessionState: session.state
+                )
+                switch action {
+                case .continueMonitoring:
+                    self.continueRecoveredWorkoutSession(session)
+                case .end:
+                    self.endRecoveredWorkoutSession(session)
+                }
             }
-        }
-    }
-
-    private func stopCurrentWorkoutForRecovery() {
-        setMonitoringIntent(.paused)
-        statusMessage = .paused
-        stopStepsTimer()
-        stopComplicationHeartbeat()
-        writeComplicationState(.paused)
-        WidgetCenter.shared.reloadTimelines(ofKind: "MindfulPacerStatus")
-
-        if workoutSession != nil {
-            endWorkoutSession(
-                statusAfterEnd: .paused,
-                shouldClearManualPause: false,
-                complicationStateAfterEnd: .paused
-            )
         }
     }
 
