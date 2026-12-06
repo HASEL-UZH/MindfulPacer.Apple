@@ -75,6 +75,10 @@ class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
+        if response.notification.request.identifier == MonitoringWatchdog.identifier {
+            MonitoringLog.add("Opened from the Monitoring Stopped notification")
+        }
+
         let userInfo = response.notification.request.content.userInfo
         
         guard let alertIDString = userInfo["alert_id"] as? String,
@@ -257,6 +261,7 @@ class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate
             print("SystemDelegate: WCSession activation failed: \(error.localizedDescription)")
         } else {
             print("SystemDelegate: WCSession activated with state: \(activationState.rawValue)")
+            Task { @MainActor in MonitoringLog.sendToPhone() }
         }
     }
     

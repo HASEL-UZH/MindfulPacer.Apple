@@ -122,6 +122,30 @@ class WatchEventCoordinator {
     private init() {}
 }
 
+// MARK: - WatchMonitoringLog
+
+/// The monitoring log the Watch app sends with its application context: workout starts, ends,
+/// failures and recoveries with their times. The System Report mail in Settings includes it.
+enum WatchMonitoringLog {
+    static let applicationContextKey = "watchMonitoringLog"
+    private static let linesKey = "watchMonitoringLog.lines"
+    private static let receivedAtKey = "watchMonitoringLog.receivedAt"
+
+    static func store(from applicationContext: [String: Any]) {
+        guard let lines = applicationContext[applicationContextKey] as? [String] else { return }
+        DefaultsStore.shared.set(lines, forKey: linesKey)
+        DefaultsStore.shared.set(Date(), forKey: receivedAtKey)
+    }
+
+    static var lines: [String] {
+        DefaultsStore.shared.stringArray(forKey: linesKey) ?? []
+    }
+
+    static var receivedAt: Date? {
+        DefaultsStore.shared.object(forKey: receivedAtKey) as? Date
+    }
+}
+
 // MARK: - ConnectivityServiceProtocol
 
 protocol ConnectivityServiceProtocol: Sendable {
@@ -230,6 +254,7 @@ final class ConnectivityService: NSObject, ConnectivityServiceProtocol, WCSessio
     // MARK: - WCSessionDelegate Methods
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
+        WatchMonitoringLog.store(from: session.receivedApplicationContext)
         let paired = session.isPaired
         let installed = session.isWatchAppInstalled
         let reachable = session.isReachable
@@ -257,6 +282,10 @@ final class ConnectivityService: NSObject, ConnectivityServiceProtocol, WCSessio
     }
 
     func sessionDidBecomeInactive(_ session: WCSession) {}
+
+    func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String : Any]) {
+        WatchMonitoringLog.store(from: applicationContext)
+    }
 
     func sessionDidDeactivate(_ session: WCSession) {
         session.activate()

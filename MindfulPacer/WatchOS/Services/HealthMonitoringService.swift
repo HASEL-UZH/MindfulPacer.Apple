@@ -11,6 +11,8 @@ import SwiftUI
 import CoreData
 import SwiftData
 import WidgetKit
+import WatchKit
+import WatchConnectivity
 
 // MARK: - StatusMessage
 
@@ -159,6 +161,124 @@ enum RecoveredWorkoutAction: Equatable {
     }
 }
 
+// MARK: - Monitoring log
+
+/// A short history of what happened to monitoring on this Watch, kept across launches.
+/// It goes to the iPhone and is added to the System Report mail in Settings, so a stop that happened
+/// while nobody looked can be traced afterwards.
+@MainActor
+enum MonitoringLog {
+    static let applicationContextKey = "watchMonitoringLog"
+    private static let storageKey = "com.mindfulpacer.watch.monitoringLog"
+    private static let maxEntries = 300
+
+    private static var defaults: UserDefaults {
+        UserDefaults(suiteName: AppGroupPaths.groupID) ?? .standard
+    }
+
+    private static let timestamp: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
+        return formatter
+    }()
+
+    static var entries: [String] {
+        defaults.stringArray(forKey: storageKey) ?? []
+    }
+
+    static func removeAll() {
+        defaults.removeObject(forKey: storageKey)
+    }
+
+    static func add(_ event: String) {
+        var lines = entries
+        lines.append("\(timestamp.string(from: Date()))  \(event)")
+        if lines.count > maxEntries {
+            lines.removeFirst(lines.count - maxEntries)
+        }
+        defaults.set(lines, forKey: storageKey)
+        sendToPhone(lines)
+    }
+
+    /// The application context keeps only the latest log, and the iPhone receives it whenever it can.
+    static func sendToPhone(_ lines: [String]? = nil) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
+        try? WCSession.default.updateApplicationContext([applicationContextKey: lines ?? entries])
+    }
+
+    static var appState: String {
+        switch WKApplication.shared().applicationState {
+        case .active: "foreground"
+        case .inactive: "inactive"
+        case .background: "background"
+        @unknown default: "unknown"
+        }
+    }
+
+    static var batteryState: String {
+        let device = WKInterfaceDevice.current()
+        device.isBatteryMonitoringEnabled = true
+        let level = Int((device.batteryLevel * 100).rounded())
+        switch device.batteryState {
+        case .charging: return "charging \(level)%"
+        case .full: return "on charger, full"
+        case .unplugged: return "battery \(level)%"
+        default: return "battery unknown"
+        }
+    }
+
+    static func describe(_ error: Error) -> String {
+        let nsError = error as NSError
+        return "\(nsError.domain) \(nsError.code): \(nsError.localizedDescription)"
+    }
+}
+
+extension HKWorkoutSessionState {
+    var logName: String {
+        switch self {
+        case .notStarted: "not started"
+        case .running: "running"
+        case .ended: "ended"
+        case .paused: "paused"
+        case .prepared: "prepared"
+        case .stopped: "stopped"
+        @unknown default: "unknown"
+        }
+    }
+}
+
+// MARK: - Monitoring watchdog
+
+/// A notification that fires when monitoring has been off for a while without the person pausing it.
+/// Every heartbeat of a running workout moves it ten minutes ahead, so it only fires once the heartbeat
+/// stops: the workout was ended, the app was ended, or watchOS stopped running it. Tapping it opens the
+/// app, which starts monitoring again. Pausing in Controls removes it.
+enum MonitoringWatchdog {
+    static let identifier = "com.mindfulpacer.watch.monitoringStopped"
+    static let delay: TimeInterval = 10 * 60
+
+    static func schedule() {
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Monitoring Stopped")
+        content.body = String(localized: "Open MindfulPacer to resume monitoring.")
+        content.sound = .default
+        content.interruptionLevel = .timeSensitive
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false)
+        let request = UNNotificationRequest(identifier: identifier, content: content, trigger: trigger)
+        UNUserNotificationCenter.current().add(request)
+    }
+
+    static func cancel() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [identifier])
+    }
+
+    /// Takes a notification that already fired off the Watch once monitoring runs again.
+    static func clearDelivered() {
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [identifier])
+    }
+}
+
 extension AlertRule {
     init(reminder: Reminder) {
         let threshold = Double(reminder.threshold)
@@ -239,6 +359,9 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     private var isStartingWorkoutSession = false
     private var isEndingWorkoutSession = false
     private var isCheckingRecoveredWorkoutSession = false
+    /// watchOS asked to recover a workout while a check was still running; check once more afterwards.
+    private var needsRecoveryRecheck = false
+    private var lastHeartbeatDate: Date?
     private var lastAutomaticRestart: Date?
     /// Counts start attempts, so an attempt whose session already ended cannot change newer state.
     private var workoutStartAttempt = 0
@@ -279,7 +402,11 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     }
 
     private func setMonitoringIntent(_ intent: MonitoringIntent) {
+        if intent != monitoringIntent {
+            MonitoringLog.add("Monitoring set to \(intent)")
+        }
         monitoringIntent = intent
+        if intent != .active { MonitoringWatchdog.cancel() }
         if intent != .active { clearWidgetHighlights() }
         sharedUserDefaults?.set(intent.rawValue, forKey: monitoringIntentKey)
         isMonitoringEnabled = (intent != .stopped)
@@ -412,6 +539,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
         isStartingWorkoutSession = true
         workoutStartAttempt += 1
         let attempt = workoutStartAttempt
+        MonitoringLog.add("Starting workout (app in \(MonitoringLog.appState), \(MonitoringLog.batteryState))")
 
         Task {
             var pendingSession: HKWorkoutSession?
@@ -423,6 +551,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                 guard isAuthorized else {
                     isStartingWorkoutSession = false
                     statusMessage = .permissionDenied
+                    MonitoringLog.add("Workout not started: no Health access")
                     return
                 }
                 guard monitoringIntent == .active, !isManuallyPaused else {
@@ -462,6 +591,8 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                 }
                 isStartingWorkoutSession = false
                 isSessionActive = true
+                MonitoringLog.add("Workout running")
+                MonitoringWatchdog.clearDelivered()
                 startComplicationHeartbeat()
                 statusMessage = .monitoring
                 startStepsTimer()
@@ -482,6 +613,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                 }
                 isStartingWorkoutSession = false
                 statusMessage = .error
+                MonitoringLog.add("Workout start failed (app in \(MonitoringLog.appState)): \(MonitoringLog.describe(error))")
             }
         }
     }
@@ -564,6 +696,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
             isStartingWorkoutSession = false
         }
 
+        MonitoringLog.add("Workout ended outside the app (state \(session.state.logName), app in \(MonitoringLog.appState), \(MonitoringLog.batteryState))")
         let builder = workoutBuilder
         stopStepsTimer()
         stopComplicationHeartbeat()
@@ -591,7 +724,10 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     /// If the attempt is not possible right now, the next app activation or the Controls button starts it.
     private func restartAfterUnexpectedEnd() {
         let now = Date()
-        if let last = lastAutomaticRestart, now.timeIntervalSince(last) < 60 { return }
+        if let last = lastAutomaticRestart, now.timeIntervalSince(last) < 60 {
+            MonitoringLog.add("Restart skipped: last attempt \(Int(now.timeIntervalSince(last))) s ago")
+            return
+        }
         lastAutomaticRestart = now
         startWorkoutSession()
     }
@@ -611,6 +747,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     /// Starts monitoring again when it is neither running nor paused. Called from Controls and on app activation.
     func restartMonitoring() {
         guard !isSessionActive else { return }
+        MonitoringLog.add("Restart requested in Controls")
         setMonitoringIntent(.active)
         lastAutomaticRestart = nil
         refreshState()
@@ -679,6 +816,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     /// freeing memory, or an app update. That says nothing about what the person wants, so the saved monitoring
     /// intent decides. Pausing here used to turn every relaunch into "Monitoring Paused", which stopped the reminders.
     func handleActiveWorkoutRecovery() {
+        MonitoringLog.add("watchOS relaunched the app to recover the workout")
         recoverActiveWorkoutSession()
     }
 
@@ -687,8 +825,13 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     }
 
     private func recoverActiveWorkoutSession() {
-        guard !isCheckingRecoveredWorkoutSession else { return }
+        guard !isCheckingRecoveredWorkoutSession else {
+            // The launch check may have asked before watchOS could hand the workout over.
+            needsRecoveryRecheck = true
+            return
+        }
         isCheckingRecoveredWorkoutSession = true
+        needsRecoveryRecheck = false
 
         healthStore.recoverActiveWorkoutSession { [weak self] session, _ in
             Task { @MainActor in
@@ -696,7 +839,11 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
 
                 guard let session else {
                     self.isCheckingRecoveredWorkoutSession = false
-                    self.refreshState()
+                    if self.needsRecoveryRecheck {
+                        self.recoverActiveWorkoutSession()
+                    } else {
+                        self.refreshState()
+                    }
                     return
                 }
 
@@ -711,6 +858,9 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                     hasOtherSession: self.workoutSession != nil || self.isStartingWorkoutSession,
                     sessionState: session.state
                 )
+                self.needsRecoveryRecheck = false
+                let outcome = action == .continueMonitoring ? "continuing" : "ending, monitoring \(self.monitoringIntent)"
+                MonitoringLog.add("Recovered workout (state \(session.state.logName)): \(outcome)")
                 switch action {
                 case .continueMonitoring:
                     self.continueRecoveredWorkoutSession(session)
@@ -754,6 +904,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didChangeTo toState: HKWorkoutSessionState, from fromState: HKWorkoutSessionState, date: Date) {
         let sessionID = ObjectIdentifier(workoutSession)
         Task { @MainActor in
+            MonitoringLog.add("Workout \(fromState.logName) -> \(toState.logName)")
             // Only update complication if the state change wasn't triggered by user (manual pause/resume)
             // This handles system-triggered pauses (wrist down, app backgrounded, etc.)
             switch toState {
@@ -766,6 +917,11 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
                 if !self.isManuallyPaused {
                     self.writeComplicationState(.paused)
                     self.stopComplicationHeartbeat()
+                    // Nothing in the app pauses a running workout, so carry on while monitoring is wanted.
+                    if self.monitoringIntent == .active,
+                       let current = self.workoutSession, ObjectIdentifier(current) == sessionID {
+                        current.resume()
+                    }
                 }
             case .stopped, .ended:
                 // A session that was already replaced must not change the state of its successor.
@@ -781,7 +937,9 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     }
     nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
         let sessionID = ObjectIdentifier(workoutSession)
+        let reason = (error as NSError).domain + " \((error as NSError).code): " + error.localizedDescription
         Task { @MainActor in
+            MonitoringLog.add("Workout failed: \(reason)")
             self.handleSessionEndedOutsideApp(sessionID: sessionID)
         }
     }
@@ -1164,6 +1322,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     
     func pauseMonitoring() {
         guard !isManuallyPaused else { return }
+        MonitoringLog.add("Paused in Controls")
         setMonitoringIntent(.paused)
         statusMessage = .paused
 
@@ -1182,6 +1341,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
 
     func resumeMonitoring() {
         guard isManuallyPaused else { return }
+        MonitoringLog.add("Resumed in Controls")
         setMonitoringIntent(.active)
         statusMessage = .monitoring
 
@@ -1274,7 +1434,13 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
         t.setEventHandler { [weak self] in
             guard let self else { return }
             guard self.isSessionActive, !self.isManuallyPaused else { return }
+            let now = Date()
+            if let last = self.lastHeartbeatDate, now.timeIntervalSince(last) > 150 {
+                MonitoringLog.add("App did not run for \(Int(now.timeIntervalSince(last))) s while the workout was on")
+            }
+            self.lastHeartbeatDate = now
             self.writeComplicationState(.active)
+            MonitoringWatchdog.schedule()
         }
 
         complicationHeartbeat = t
@@ -1284,6 +1450,7 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
     private func stopComplicationHeartbeat() {
         complicationHeartbeat?.cancel()
         complicationHeartbeat = nil
+        lastHeartbeatDate = nil
     }
     
     // MARK: - App Launch State Verification

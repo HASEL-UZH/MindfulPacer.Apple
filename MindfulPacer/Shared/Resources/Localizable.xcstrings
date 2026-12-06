@@ -11461,6 +11461,34 @@
         }
       }
     },
+    "Monitoring Stopped" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitoring gestoppt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitoreo detenido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitoring arrêté"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monitoraggio interrotto"
+          }
+        }
+      }
+    },
     "Mood" : {
       "localizations" : {
         "de" : {
@@ -13287,6 +13315,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apri MindfulPacer sul tuo iPhone per sincronizzare le attività, poi riprova."
+          }
+        }
+      }
+    },
+    "Open MindfulPacer to resume monitoring." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne MindfulPacer, um das Monitoring fortzusetzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre MindfulPacer para reanudar el monitoreo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez MindfulPacer pour reprendre le monitoring."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri MindfulPacer per riprendere il monitoraggio."
           }
         }
       }
