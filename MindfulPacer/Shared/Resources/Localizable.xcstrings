@@ -1376,6 +1376,7 @@
       }
     },
     "1H" : {
+      "comment" : "Chart period picker: one hour",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1462,6 +1463,7 @@
       }
     },
     "2H" : {
+      "comment" : "Chart period picker: two hours",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1546,6 +1548,7 @@
       }
     },
     "6M" : {
+      "comment" : "Chart period picker: six months",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2165,7 +2168,6 @@
       }
     },
     "Activities" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -5554,6 +5556,7 @@
       }
     },
     "D" : {
+      "comment" : "Chart period picker: day",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10067,6 +10070,7 @@
       }
     },
     "M" : {
+      "comment" : "Chart period picker: month",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10302,6 +10306,7 @@
       }
     },
     "MAX" : {
+      "comment" : "Chart chip: highest value in view",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -10668,6 +10673,7 @@
       }
     },
     "MIN" : {
+      "comment" : "Chart chip: lowest value in view",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17085,7 +17091,6 @@
       }
     },
     "Sorting" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17549,7 +17554,6 @@
       }
     },
     "Subactivities" : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -20869,6 +20873,7 @@
       }
     },
     "W" : {
+      "comment" : "Chart period picker: week",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -21631,6 +21636,7 @@
       }
     },
     "Y" : {
+      "comment" : "Chart period picker: year",
       "localizations" : {
         "de" : {
           "stringUnit" : {
