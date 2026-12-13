@@ -35,6 +35,16 @@ final class StatChartPresentationTests: XCTestCase {
         XCTAssertEqual(try pinkPixelCount(in: image), 0)
     }
 
+    func testSelectionShowsTimeWithinADayAndWeekdayForLongerPeriods() throws {
+        let locale = Locale(identifier: "de_CH")
+        let date = try XCTUnwrap(Calendar.current.date(
+            from: DateComponents(year: 2026, month: 12, day: 6, hour: 13, minute: 5)))
+        XCTAssertEqual(statChartSelectionDetailText(for: date, period: .oneHour, locale: locale), "13:05")
+        XCTAssertEqual(statChartSelectionDetailText(for: date, period: .twoHours, locale: locale), "13:05")
+        XCTAssertEqual(statChartSelectionDetailText(for: date, period: .day, locale: locale), "13:05")
+        XCTAssertEqual(statChartSelectionDetailText(for: date, period: .week, locale: locale), "Sonntag")
+    }
+
     private let start = Date(timeIntervalSince1970: 1_790_687_400)
 
     private func sample(offset: TimeInterval) -> ChartDataItem {
