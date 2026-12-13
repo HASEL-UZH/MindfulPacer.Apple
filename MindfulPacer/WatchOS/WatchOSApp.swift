@@ -41,6 +41,9 @@ struct WatchOSApp: App {
         if WCSession.isSupported() {
             WCSession.default.activate()
         }
+
+        let info = Bundle.main.infoDictionary
+        MonitoringLog.add("App launched, version \(info?["CFBundleShortVersionString"] as? String ?? "?") (\(info?["CFBundleVersion"] as? String ?? "?"))")
         
         registerNotificationCategories()
         

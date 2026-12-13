@@ -309,7 +309,17 @@ class SettingsViewModel {
         Screen Size: \(screenSize)
         Model Name: \(modelName)
         Model Identifier: \(modelIdentifier)
+
+        \(watchMonitoringReport)
         """
+    }
+
+    /// The last entries of the Watch's monitoring log, so a report shows when and why monitoring stopped.
+    private var watchMonitoringReport: String {
+        let lines = WatchMonitoringLog.lines.suffix(150)
+        guard !lines.isEmpty else { return "Apple Watch Monitoring Log: none received yet" }
+        let received = WatchMonitoringLog.receivedAt?.formatted(date: .abbreviated, time: .shortened) ?? "unknown"
+        return "Apple Watch Monitoring Log (received \(received), oldest first):\n" + lines.joined(separator: "\n")
     }
     
     // MARK: - Helpers

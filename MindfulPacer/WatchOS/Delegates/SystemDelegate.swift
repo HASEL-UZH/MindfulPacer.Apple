@@ -13,13 +13,19 @@ import SwiftData
 class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate, WCSessionDelegate, @unchecked Sendable {
     
     private let alertCacheKey = "com.mindfulpacer.alertDataCache"
+    private let triggerDataLifetime: TimeInterval = 7 * 24 * 60 * 60
     
     private var modelContext: ModelContext?
-    private var alertDataCache: [UUID: [MeasurementSample]] = [:]
+    
+    private var triggerDataDirectory: URL {
+        URL.applicationSupportDirectory.appending(path: "TriggerData", directoryHint: .isDirectory)
+    }
     
     @MainActor
     func configure() {
         guard self.modelContext == nil else { return }
+        
+        removeStaleTriggerData()
         
         let center = UNUserNotificationCenter.current()
         center.delegate = self
@@ -32,41 +38,43 @@ class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate
     
     @MainActor
     func cacheTriggerData(_ data: [MeasurementSample], for alertID: UUID) {
-        print("DEBUGY: Encoding and caching \(data.count) samples for alertID \(alertID) in UserDefaults.")
         do {
-            var cache = retrieveFullCache()
+            try FileManager.default.createDirectory(at: triggerDataDirectory, withIntermediateDirectories: true)
             let encodedData = try JSONEncoder().encode(data)
-            cache[alertID.uuidString] = encodedData
-            let cacheData = try JSONEncoder().encode(cache)
-            UserDefaults.standard.set(cacheData, forKey: alertCacheKey)
+            try encodedData.write(to: triggerDataFile(for: alertID), options: .atomic)
         } catch {
             print("DEBUGY: ERROR - Failed to encode and cache trigger data: \(error)")
         }
     }
     
-    
-    private func retrieveTriggerData(for alertID: UUID) -> [MeasurementSample]? {
-        print("DEBUGY: Retrieving data for alertID \(alertID) from UserDefaults.")
-        var cache = retrieveFullCache()
-        
-        guard let data = cache[alertID.uuidString] else {
-            print("DEBUGY: ERROR - No data found in UserDefaults cache for alertID \(alertID).")
-            return nil
-        }
-        
-        cache.removeValue(forKey: alertID.uuidString)
-        
-        try? UserDefaults.standard.set(JSONEncoder().encode(cache), forKey: alertCacheKey)
+    func retrieveTriggerData(for alertID: UUID) -> [MeasurementSample]? {
+        let fileURL = triggerDataFile(for: alertID)
+        guard let data = try? Data(contentsOf: fileURL) else { return nil }
+        defer { try? FileManager.default.removeItem(at: fileURL) }
         
         return try? JSONDecoder().decode([MeasurementSample].self, from: data)
     }
     
-    private func retrieveFullCache() -> [String: Data] {
-        guard let data = UserDefaults.standard.data(forKey: alertCacheKey),
-              let cache = try? JSONDecoder().decode([String: Data].self, from: data) else {
-            return [:]
+    /// Drops the old shared UserDefaults value, since watchOS aborts the app when one UserDefaults write is over 1 MB, and samples of alerts left unanswered for 7 days.
+    func removeStaleTriggerData() {
+        UserDefaults.standard.removeObject(forKey: alertCacheKey)
+        
+        let fileManager = FileManager.default
+        guard let files = try? fileManager.contentsOfDirectory(
+            at: triggerDataDirectory,
+            includingPropertiesForKeys: [.contentModificationDateKey]
+        ) else { return }
+        
+        for file in files {
+            let modified = (try? file.resourceValues(forKeys: [.contentModificationDateKey]))?.contentModificationDate ?? .distantPast
+            if Date.now.timeIntervalSince(modified) > triggerDataLifetime {
+                try? fileManager.removeItem(at: file)
+            }
         }
-        return cache
+    }
+    
+    private func triggerDataFile(for alertID: UUID) -> URL {
+        triggerDataDirectory.appending(path: alertID.uuidString)
     }
     
     @MainActor
@@ -75,6 +83,10 @@ class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void
     ) {
+        if response.notification.request.identifier == MonitoringWatchdog.identifier {
+            MonitoringLog.add("Opened from the Monitoring Stopped notification")
+        }
+
         let userInfo = response.notification.request.content.userInfo
         
         guard let alertIDString = userInfo["alert_id"] as? String,
@@ -257,6 +269,7 @@ class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate
             print("SystemDelegate: WCSession activation failed: \(error.localizedDescription)")
         } else {
             print("SystemDelegate: WCSession activated with state: \(activationState.rawValue)")
+            Task { @MainActor in MonitoringLog.sendToPhone() }
         }
     }
     
