@@ -897,7 +897,7 @@ private extension StatChart {
             topLabel: statChartSelectedDateText(for: selectedDate ?? .now),
             valueText: configuration.valueFormatter(displayValue),
             unitText: configuration.unitLabel,
-            bottomText: statChartWeekdayText(for: selectedDate ?? .now)
+            bottomText: statChartSelectionDetailText(for: selectedDate ?? .now, period: activeSelectedPeriod)
         )
     }
 
@@ -1328,8 +1328,16 @@ private func statChartSelectedDateText(for date: Date) -> String {
     date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).year())
 }
 
-private func statChartWeekdayText(for date: Date) -> String {
-    date.formatted(.dateTime.weekday(.wide))
+/// The line under the selected value. Within a day the date alone does not say which reading is selected,
+/// so it shows the reading's time; longer periods show the weekday.
+func statChartSelectionDetailText(for date: Date, period: StatChartPeriod,
+                                  locale: Locale = .autoupdatingCurrent) -> String {
+    switch period {
+    case .oneHour, .twoHours, .day:
+        date.formatted(.dateTime.hour().minute().locale(locale))
+    case .week, .month, .sixMonths, .year:
+        date.formatted(.dateTime.weekday(.wide).locale(locale))
+    }
 }
 
 private func statChartXAxisText(for date: Date, format: String) -> String {
