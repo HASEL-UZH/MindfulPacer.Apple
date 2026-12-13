@@ -70,6 +70,7 @@ struct HomeView: View {
             if state != .none { showsControls = false }
         }
         .onChange(of: scenePhase) { _, phase in
+            viewModel.setAppActive(phase == .active)
             if phase == .active {
                 viewModel.refreshHighlights()
                 viewModel.refreshMonitoringState()
@@ -396,6 +397,8 @@ struct WatchControlsView: View {
                             LabeledContent("Battery", value: viewModel.batteryLevel >= 0
                                            ? "\(Int(viewModel.batteryLevel * 100))%" : "–")
                             Text("Keeping the app in the foreground uses more battery. Monitoring can continue when you lower your wrist.")
+                                .font(.footnote).foregroundStyle(.secondary)
+                            Text("Heart rate updates with every new reading. Steps update every few minutes, as your Watch saves them to Apple Health.")
                                 .font(.footnote).foregroundStyle(.secondary)
                             LabeledContent("Version", value: AppInfoService.appVersion)
                             LabeledContent("Build", value: AppInfoService.buildNumber)

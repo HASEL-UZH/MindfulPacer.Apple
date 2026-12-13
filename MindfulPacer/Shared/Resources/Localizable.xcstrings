@@ -8464,6 +8464,34 @@
         }
       }
     },
+    "Heart rate updates with every new reading. Steps update every few minutes, as your Watch saves them to Apple Health." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Herzfrequenz wird mit jedem neuen Messwert aktualisiert. Schritte werden alle paar Minuten aktualisiert, sobald deine Watch sie in Apple Health speichert."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frecuencia cardíaca se actualiza con cada nueva lectura. Los pasos se actualizan cada pocos minutos, cuando tu Watch los guarda en Apple Salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La fréquence cardiaque se met à jour à chaque nouvelle mesure. Les pas sont mis à jour à quelques minutes d’intervalle, lorsque votre Watch les enregistre dans Apple Health."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La frequenza cardiaca si aggiorna a ogni nuova misurazione. I passi si aggiornano ogni pochi minuti, quando la Watch li salva in Apple Health."
+          }
+        }
+      }
+    },
     "Help us test new features before release" : {
       "localizations" : {
         "de" : {

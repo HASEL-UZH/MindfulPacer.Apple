@@ -1002,18 +1002,30 @@ final class HealthMonitorService: NSObject, ObservableObject, HKWorkoutSessionDe
 
         do {
             let collection = try await qd.result(for: healthStore)
-            var cumulative: [(date: Date, steps: Double)] = []
-            var total = 0.0
+            var blocks: [(end: Date, steps: Double?)] = []
             collection.enumerateStatistics(from: startDate, to: now) { stats, _ in
-                if let sum = stats.sumQuantity() {
-                    total += sum.doubleValue(for: .count())
-                    cumulative.append((stats.endDate, total))
-                }
+                blocks.append((stats.endDate, stats.sumQuantity()?.doubleValue(for: .count())))
             }
-            return cumulative
+            return Self.cumulativeSteps(from: blocks, start: startDate, now: now)
         } catch {
             return []
         }
+    }
+
+    /// Running step total for the Watch steps chart. It starts at zero and five-minute blocks without steps keep
+    /// the total flat instead of being left out, so a quiet stretch draws a flat line rather than a lone dot.
+    nonisolated static func cumulativeSteps(from blocks: [(end: Date, steps: Double?)], start: Date,
+                                            now: Date) -> [(date: Date, steps: Double)] {
+        var total = 0.0
+        var series: [(date: Date, steps: Double)] = [(start, 0)]
+        for block in blocks {
+            total += block.steps ?? 0
+            series.append((min(block.end, now), total))
+        }
+        if let last = series.last, last.date < now {
+            series.append((now, total))
+        }
+        return series
     }
 
     // MARK: - Heart rate processing
