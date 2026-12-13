@@ -2,8 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct SelectActivityView: View {
-    let reminderID: UUID
-    let alertID: UUID
+    let selection: ActivitySelectionInfo
 
     @Query(sort: \Activity.name) private var activities: [Activity]
     @Environment(\.dismissSheet) private var dismissSheet
@@ -12,13 +11,18 @@ struct SelectActivityView: View {
         NavigationStack {
             List {
                 if activities.isEmpty {
-                    WatchEmptyState(title: "Activities Not Synced", symbol: "iphone",
-                                    message: "Open MindfulPacer on your iPhone to sync activities. You can add details later.")
+                    if selection.isManual {
+                        WatchEmptyState(title: "Activities Not Synced", symbol: "iphone",
+                                        message: "Open MindfulPacer on your iPhone to sync your activities, then try again.")
+                    } else {
+                        WatchEmptyState(title: "Activities Not Synced", symbol: "iphone",
+                                        message: "Open MindfulPacer on your iPhone to sync activities. You can add details later.")
+                    }
                 } else {
                     Section {
                         ForEach(activities) { activity in
                             NavigationLink {
-                                SelectSubactivityView(reminderID: reminderID, alertID: alertID, activity: activity)
+                                SelectSubactivityView(selection: selection, activity: activity)
                             } label: {
                                 WatchActivityLabel(name: activity.name, symbol: activity.icon)
                             }
@@ -31,23 +35,25 @@ struct SelectActivityView: View {
             .navigationTitle("Activity")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Later") { save(activity: nil, subactivity: nil) }
+                    // A reminder's reflection is kept for later; a reflection started here has nothing to come back to.
+                    if selection.isManual {
+                        Button("Cancel", systemImage: "xmark") { dismissSheet() }
+                            .accessibilityIdentifier("watch.activity.cancel")
+                    } else {
+                        Button("Later") {
+                            Services.shared.systemDelegate.saveReflection(for: selection, activity: nil, subactivity: nil)
+                            dismissSheet()
+                        }
                         .accessibilityIdentifier("watch.activity.later")
+                    }
                 }
             }
         }
     }
-
-    private func save(activity: Activity?, subactivity: Subactivity?) {
-        Services.shared.systemDelegate.createAndSendReflection(
-            reminderID: reminderID, alertID: alertID, activity: activity, subactivity: subactivity)
-        dismissSheet()
-    }
 }
 
 struct SelectSubactivityView: View {
-    let reminderID: UUID
-    let alertID: UUID
+    let selection: ActivitySelectionInfo
     let activity: Activity
     @Environment(\.dismissSheet) private var dismissSheet
 
@@ -73,8 +79,7 @@ struct SelectSubactivityView: View {
     }
 
     private func save(_ subactivity: Subactivity?) {
-        Services.shared.systemDelegate.createAndSendReflection(
-            reminderID: reminderID, alertID: alertID, activity: activity, subactivity: subactivity)
+        Services.shared.systemDelegate.saveReflection(for: selection, activity: activity, subactivity: subactivity)
         dismissSheet()
     }
 }
@@ -98,5 +103,5 @@ private struct WatchActivityLabel: View {
 }
 
 #Preview {
-    SelectActivityView(reminderID: UUID(), alertID: UUID()).modelContainer(.preview)
+    SelectActivityView(selection: .manual()).modelContainer(.preview)
 }

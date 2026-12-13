@@ -8,6 +8,7 @@
 import Foundation
 import UserNotifications
 import WatchConnectivity
+import WatchKit
 import SwiftData
 
 class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate, WCSessionDelegate, @unchecked Sendable {
@@ -170,6 +171,49 @@ class SystemDelegate: NSObject, @preconcurrency UNUserNotificationCenterDelegate
             sendEditReflectionRequestToPhone(
                 reflectionID: reflection.id,
                 activityID: activity?.id,
+                subactivityID: subactivity?.id
+            )
+        } catch {
+            print("DEBUGY: Failed to save reflection: \(error.localizedDescription)")
+        }
+    }
+    
+    /// Saves the choice from the activity list: for the reminder that asked, or as a new reflection.
+    @MainActor
+    func saveReflection(for selection: ActivitySelectionInfo, activity: Activity?, subactivity: Subactivity?) {
+        if let reminderID = selection.reminderID {
+            createAndSendReflection(reminderID: reminderID, alertID: selection.id, activity: activity, subactivity: subactivity)
+        } else if let activity {
+            createAndSendManualReflection(activity: activity, subactivity: subactivity)
+        }
+    }
+
+    /// Saves a reflection started on the Watch at the current time. It has no reminder, so it never counts as missed.
+    @MainActor
+    func createAndSendManualReflection(activity: Activity, subactivity: Subactivity?) {
+        guard let modelContext else { return }
+
+        let reflection = Reflection(
+            activity: activity,
+            subactivity: subactivity,
+            wellBeing: nil,
+            fatigue: nil,
+            shortnessOfBreath: nil,
+            sleepDisorder: nil,
+            cognitiveImpairment: nil,
+            physicalPain: nil,
+            depressionOrAnxiety: nil
+        )
+
+        modelContext.insert(reflection)
+
+        do {
+            try modelContext.save()
+            BackgroundReflectionsStore.shared.upsert(.init(from: reflection))
+            WKInterfaceDevice.current().play(.success)
+            sendEditReflectionRequestToPhone(
+                reflectionID: reflection.id,
+                activityID: activity.id,
                 subactivityID: subactivity?.id
             )
         } catch {

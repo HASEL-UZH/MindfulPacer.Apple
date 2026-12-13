@@ -24,6 +24,8 @@ struct HomeView: View {
     @EnvironmentObject private var navigationManager: NavigationManager
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsControls = false
+    /// Set by Create Reflection in Controls: the activity list opens once Controls has closed.
+    @State private var startsReflectionAfterControls = false
 
     var body: some View {
         ZStack {
@@ -57,11 +59,15 @@ struct HomeView: View {
                 notificationOverlay(for: rule, with: alertID)
             }
         }
-        .sheet(isPresented: $showsControls) {
-            WatchControlsView(viewModel: viewModel)
+        .sheet(isPresented: $showsControls, onDismiss: {
+            guard startsReflectionAfterControls else { return }
+            startsReflectionAfterControls = false
+            navigationManager.startManualReflection()
+        }) {
+            WatchControlsView(viewModel: viewModel, createReflection: startManualReflection)
         }
         .sheet(item: $navigationManager.pendingActivitySelection) { selection in
-            SelectActivityView(reminderID: selection.reminderID, alertID: selection.id)
+            SelectActivityView(selection: selection)
                 .environment(\.dismissSheet) {
                     Task { @MainActor in navigationManager.pendingActivitySelection = nil }
                 }
@@ -77,11 +83,25 @@ struct HomeView: View {
             }
         }
         .onAppear { viewModel.onAppear() }
+        .onOpenURL { url in
+            if NavigationManager.isCreateReflectionURL(url) { startManualReflection() }
+        }
         .onChange(of: viewModel.selectedTab) { _, page in viewModel.didSelectTab(page) }
         .alert("Activities Unavailable", isPresented: $viewModel.showActivitiesUnavailableAlert) {
             Button("OK", role: .cancel) {}
         } message: {
             Text("Open MindfulPacer on your iPhone to sync your activities, then try again.")
+        }
+    }
+
+    /// Opens the activity list for a reflection that no reminder asked for. A reminder prompt on screen comes first.
+    private func startManualReflection() {
+        guard viewModel.alertState == .none else { return }
+        if showsControls {
+            startsReflectionAfterControls = true
+            showsControls = false
+        } else {
+            navigationManager.startManualReflection()
         }
     }
 
@@ -345,6 +365,7 @@ private struct WatchMetricLabel: View {
 
 struct WatchControlsView: View {
     @Bindable var viewModel: HomeViewModel
+    var createReflection: @MainActor () -> Void = {}
     @Environment(\.dismiss) private var dismiss
 
     /// The button always offers an action: it resumes whenever monitoring is not running.
@@ -353,6 +374,13 @@ struct WatchControlsView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Button(action: createReflection) {
+                        Label("Create Reflection", systemImage: "square.and.pencil")
+                    }
+                    .tint(.accentColor)
+                    .accessibilityIdentifier("watch.createReflection")
+                }
                 Section {
                     Label(viewModel.statusMessage.localized, systemImage: viewModel.statusMessage.symbolName)
                         .foregroundStyle(viewModel.statusMessage.color)
