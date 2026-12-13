@@ -398,6 +398,8 @@ struct WatchControlsView: View {
                                            ? "\(Int(viewModel.batteryLevel * 100))%" : "–")
                             Text("Keeping the app in the foreground uses more battery. Monitoring can continue when you lower your wrist.")
                                 .font(.footnote).foregroundStyle(.secondary)
+                            Text("Heart rate updates with every new reading. Steps update every few minutes, as your Watch saves them to Apple Health.")
+                                .font(.footnote).foregroundStyle(.secondary)
                             LabeledContent("Version", value: AppInfoService.appVersion)
                             LabeledContent("Build", value: AppInfoService.buildNumber)
                         }
