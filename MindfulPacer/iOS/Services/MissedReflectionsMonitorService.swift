@@ -397,8 +397,10 @@ actor MissedReflectionsMonitorService {
 
     private func postMissedReflectionsNotification(count: Int) async {
         let content = UNMutableNotificationContent()
-        content.title = "You Have Missed Reflections"
-        content.body  = "You have \(count) new missed reflection(s) waiting for you."
+        content.title = String(localized: "You Have Missed Reflections")
+        content.body = count == 1
+            ? String(localized: "You have 1 new missed reflection waiting for you.")
+            : String(localized: "You have \(count) new missed reflections waiting for you.")
         content.sound = .default
         #if DEBUG
         content.subtitle = "(\(ISO8601.string(from: Date())))"

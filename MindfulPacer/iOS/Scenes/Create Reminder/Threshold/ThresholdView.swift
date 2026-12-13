@@ -32,7 +32,7 @@ extension CreateReminderView {
                     thresholdInput
                 } header: {
                     ReminderCreationListHero(
-                        title: "Set the Threshold",
+                        title: String(localized: "Set the Threshold"),
                         systemImage: viewModel.selectedMeasurementType?.icon ?? "chart.line.flattrend.xyaxis",
                         tint: viewModel.selectedMeasurementType?.color ?? Color("BrandPrimary")
                     )

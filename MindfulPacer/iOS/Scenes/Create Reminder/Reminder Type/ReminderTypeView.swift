@@ -28,7 +28,7 @@ extension CreateReminderView {
                     .listRowSeparator(.hidden)
                 } header: {
                     ReminderCreationListHero(
-                        title: "Choose the Reminder Type",
+                        title: String(localized: "Choose the Reminder Type"),
                         systemImage: viewModel.selectedReminderType?.icon ?? "applewatch.radiowaves.left.and.right",
                         tint: viewModel.selectedReminderType?.color ?? Color("BrandPrimary")
                     )

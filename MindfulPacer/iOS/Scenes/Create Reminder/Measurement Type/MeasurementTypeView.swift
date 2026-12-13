@@ -28,7 +28,7 @@ extension CreateReminderView {
                     .listRowSeparator(.hidden)
                 } header: {
                     ReminderCreationListHero(
-                        title: "Choose the Measurement Type",
+                        title: String(localized: "Choose the Measurement Type"),
                         systemImage: viewModel.selectedMeasurementType?.icon ?? "waveform.path.ecg.text.clipboard",
                         tint: viewModel.selectedMeasurementType?.color ?? Color("BrandPrimary")
                     )

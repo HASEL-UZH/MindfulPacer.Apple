@@ -92,7 +92,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Monitoring Status"
+            "value" : "Monitoring-Status"
           }
         },
         "es" : {
@@ -149,7 +149,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf einen Blick erkennen, ob das MindfulPacer Monitoring aktiv ist."
+            "value" : "Erkenne auf einen Blick, ob das MindfulPacer-Monitoring aktiv ist."
           }
         },
         "es" : {

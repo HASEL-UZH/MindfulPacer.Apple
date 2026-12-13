@@ -42,7 +42,7 @@ struct RoadmapView: View {
             IconLabel(
                 icon: item.platform.icon,
                 image: item.platform.image,
-                title: item.platform.rawValue,
+                title: item.platform.label,
                 labelColor: item.platform.color
             )
             .font(.subheadline)
@@ -57,7 +57,7 @@ struct RoadmapView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Text(item.status.rawValue.capitalized)
+            Text(item.status.label)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(item.status.color)
         }

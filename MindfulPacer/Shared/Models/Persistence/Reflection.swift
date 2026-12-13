@@ -70,13 +70,15 @@ extension SchemaV1 {
         var reminderTriggerSummary: String {
             guard let reminderMeasurementType = measurementType,
                   let reminderInterval = interval,
-                  let reminderThreshold = threshold else { return "No summary" }
+                  let reminderThreshold = threshold else { return String(localized: "No summary") }
             
             switch reminderMeasurementType {
             case .heartRate:
-                return String(localized: "Above \(reminderThreshold) bpm for \(reminderInterval.rawValue.lowercased())")
+                let timeString = abbreviatedDuration(reminderInterval.timeInterval, in: reminderInterval.timeInterval < 60 ? .seconds : .minutes)
+                return String(localized: "Above \(reminderThreshold) bpm for \(timeString)")
             case .steps:
-                return String(localized: "Above \(reminderThreshold) steps within the window of \(reminderInterval.rawValue.lowercased())")
+                let timeString = abbreviatedDuration(reminderInterval.timeInterval, in: reminderInterval.timeInterval < 3600 ? .minutes : .hours)
+                return String(localized: "Above \(reminderThreshold) steps within \(timeString)")
             }
         }
         

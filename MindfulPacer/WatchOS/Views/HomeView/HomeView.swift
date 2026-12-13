@@ -164,6 +164,13 @@ struct HomeView: View {
         }
     }
 
+    /// The reminder's summary continues the measurement name ("Heart Rate above 120 bpm for 5 min"), so only its
+    /// first letter is lowered: German nouns such as "Schritte" keep their capital.
+    private func alertText(for rule: AlertRule) -> String {
+        let message = rule.alertMessage
+        return rule.measurementType.localized + " " + message.prefix(1).lowercased() + message.dropFirst()
+    }
+
     private func notificationOverlay(for rule: AlertRule, with alertID: UUID) -> some View {
         ZStack {
             Rectangle().foregroundStyle(.ultraThickMaterial).ignoresSafeArea()
@@ -178,7 +185,7 @@ struct HomeView: View {
 
                         if #available(watchOS 26.0, *) {
                             Label {
-                                Text(rule.measurementType.localized + " " + rule.alertMessage.lowercased())
+                                Text(alertText(for: rule))
                                     .multilineTextAlignment(.center)
                                     .font(.footnote)
                             } icon: {
@@ -189,7 +196,7 @@ struct HomeView: View {
                             .foregroundStyle(.white)
                         } else {
                             Label {
-                                Text(rule.measurementType.localized + " " + rule.alertMessage.lowercased())
+                                Text(alertText(for: rule))
                                     .multilineTextAlignment(.center)
                                     .font(.footnote)
                             } icon: {

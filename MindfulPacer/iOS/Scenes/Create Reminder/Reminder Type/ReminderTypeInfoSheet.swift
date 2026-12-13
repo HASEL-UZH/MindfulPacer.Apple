@@ -17,19 +17,19 @@ struct ReminderTypeInfoSheet: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     LazyHStack(spacing: 16) {
                         reminderTypeCard(
-                            title: "Light Reminder",
+                            title: String(localized: "Light Reminder"),
                             color: .yellow,
                             image: Image(.lightReminder)
                         )
 
                         reminderTypeCard(
-                            title: "Medium Reminder",
+                            title: String(localized: "Medium Reminder"),
                             color: .orange,
                             image: Image(.mediumReminder)
                         )
 
                         reminderTypeCard(
-                            title: "Strong Reminder",
+                            title: String(localized: "Strong Reminder"),
                             color: .red,
                             image: Image(.strongReminder)
                         )

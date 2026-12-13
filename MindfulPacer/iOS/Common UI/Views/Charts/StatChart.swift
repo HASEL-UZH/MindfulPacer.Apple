@@ -52,6 +52,19 @@ enum StatChartPeriod: String, CaseIterable, Identifiable {
     case year = "Y"
 
     var id: String { rawValue }
+
+    /// Short label for the period picker, abbreviated in the user's language.
+    var label: String {
+        switch self {
+        case .oneHour: String(localized: "1H", comment: "Chart period picker: one hour")
+        case .twoHours: String(localized: "2H", comment: "Chart period picker: two hours")
+        case .day: String(localized: "D", comment: "Chart period picker: day")
+        case .week: String(localized: "W", comment: "Chart period picker: week")
+        case .month: String(localized: "M", comment: "Chart period picker: month")
+        case .sixMonths: String(localized: "6M", comment: "Chart period picker: six months")
+        case .year: String(localized: "Y", comment: "Chart period picker: year")
+        }
+    }
 }
 
 // MARK: - Visible Window
@@ -501,8 +514,8 @@ struct StatChart<Entry: StatChartEntry>: View {
               visible.count > 1 else { return [] }
 
         return [
-            .init(date: best.date, value: best.value, label: "MAX", color: maxColor),
-            .init(date: worst.date, value: worst.value, label: "MIN", color: minColor)
+            .init(date: best.date, value: best.value, label: String(localized: "MAX", comment: "Chart chip: highest value in view"), color: maxColor),
+            .init(date: worst.date, value: worst.value, label: String(localized: "MIN", comment: "Chart chip: lowest value in view"), color: minColor)
         ]
     }
 
@@ -746,7 +759,7 @@ private extension StatChart {
             set: { activeSelectedPeriod = $0 }
         )) {
             ForEach(configuration.periods) { period in
-                Text(period.rawValue)
+                Text(period.label)
                     .tag(period)
             }
         } label: {

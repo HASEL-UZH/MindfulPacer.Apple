@@ -65,7 +65,7 @@ extension SchemaV1 {
 }
 
 /// A duration in one unit, abbreviated in the user's language: "5 min" and "24 hr" in English.
-private func abbreviatedDuration(_ seconds: TimeInterval, in unit: Duration.UnitsFormatStyle.Unit) -> String {
+func abbreviatedDuration(_ seconds: TimeInterval, in unit: Duration.UnitsFormatStyle.Unit) -> String {
     Duration.seconds(seconds).formatted(.units(allowed: [unit], width: .abbreviated))
 }
 
@@ -132,14 +132,6 @@ extension Reminder {
             case .light: String(localized: "Light")
             case .medium: String(localized: "Medium")
             case .strong: String(localized: "Strong")
-            }
-        }
-        
-        var image: Image {
-            switch self {
-            case .light: Image(.lightReminder)
-            case .medium: Image(.mediumReminder)
-            case .strong: Image(.strongReminder)
             }
         }
         

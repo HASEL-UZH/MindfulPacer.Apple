@@ -96,7 +96,7 @@ private extension ReflectionsFilterView {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 FilterSectionHeader(
-                    title: "Date Range",
+                    title: String(localized: "Date Range"),
                     subtitle: viewModel.dateRangeSummary
                 )
 
@@ -131,10 +131,10 @@ private extension ReflectionsFilterView {
 
     var activitiesSection: some View {
         filterChipSection(
-            title: "Activities",
+            title: String(localized: "Activities"),
             subtitle: viewModel.activitiesSubtitle,
             isEmpty: viewModel.activities.isEmpty,
-            emptyTitle: "No activities available"
+            emptyTitle: String(localized: "No activities available")
         ) {
             ForEach(viewModel.activities) { activity in
                 FilterCapsuleButton(
@@ -151,7 +151,7 @@ private extension ReflectionsFilterView {
     var subactivitiesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             FilterSectionHeader(
-                title: "Subactivities",
+                title: String(localized: "Subactivities"),
                 subtitle: viewModel.subactivitiesSubtitle
             )
 
@@ -176,7 +176,7 @@ private extension ReflectionsFilterView {
     var moodSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             FilterSectionHeader(
-                title: "Mood",
+                title: String(localized: "Mood"),
                 subtitle: viewModel.moodsSubtitle
             )
 
@@ -198,7 +198,7 @@ private extension ReflectionsFilterView {
     var crashSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             FilterSectionHeader(
-                title: "Crash",
+                title: String(localized: "Crash"),
                 subtitle: viewModel.crashSubtitle
             )
 
@@ -220,7 +220,7 @@ private extension ReflectionsFilterView {
     var sortingSection: some View {
         VStack(alignment: .leading, spacing: 12) {
             FilterSectionHeader(
-                title: "Sorting",
+                title: String(localized: "Sorting"),
                 subtitle: viewModel.sortingSubtitle
             )
 

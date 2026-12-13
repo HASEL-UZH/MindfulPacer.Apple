@@ -21,6 +21,14 @@ struct RoadmapItem: Identifiable {
         case android = "Android"
         case all = "All"
 
+        var label: String {
+            switch self {
+            case .apple: "Apple"
+            case .android: "Android"
+            case .all: String(localized: "All")
+            }
+        }
+
         init(rawValue: String) {
             switch rawValue.lowercased() {
             case "apple":
@@ -71,6 +79,15 @@ struct RoadmapItem: Identifiable {
         case inProgress = "in progress"
         case tbd
         case ready
+        
+        var label: String {
+            switch self {
+            case .paused: String(localized: "Paused")
+            case .inProgress: String(localized: "In Progress")
+            case .tbd: String(localized: "To Be Decided")
+            case .ready: String(localized: "Ready")
+            }
+        }
         
         var color: Color {
             switch self {

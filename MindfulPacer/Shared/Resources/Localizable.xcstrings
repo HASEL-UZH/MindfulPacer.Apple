@@ -256,7 +256,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@"
+            "value" : "%1$@\n%2$@"
           }
         },
         "en" : {
@@ -1096,7 +1096,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. **Drücke lange** auf das Zifferblatt und tippe auf **Konfigurieren**.\n2. Wische nach links zum Bildschirm **Komplikationen**.\n3. Tippe auf einen Slot, scrolle dann zu **MindfulPacer** und wähle **Monitoring Status**."
+            "value" : "1. **Drücke lange** auf das Zifferblatt und tippe auf **Konfigurieren**.\n2. Wische nach links zum Bildschirm **Komplikationen**.\n3. Tippe auf einen Slot, scrolle dann zu **MindfulPacer** und wähle **Monitoring-Status**."
           }
         },
         "es" : {
@@ -1108,13 +1108,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. **Appuyez longuement** sur votre cadran et touchez **Modifier**.\n2. Balayez vers la gauche jusqu'à l'écran **Complications**.\n3. Touchez un emplacement, faites défiler jusqu'à **MindfulPacer** et sélectionnez **Monitoring Status**."
+            "value" : "1. **Appuyez longuement** sur votre cadran et touchez **Modifier**.\n2. Balayez vers la gauche jusqu'à l'écran **Complications**.\n3. Touchez un emplacement, faites défiler jusqu'à **MindfulPacer** et sélectionnez **État du monitoring**."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. **Tieni premuto** il quadrante e tocca **Modifica**.\n2. Scorri a sinistra fino alla schermata **Complicazioni**.\n3. Tocca uno slot, poi scorri fino a **MindfulPacer** e seleziona **Monitoring Status**."
+            "value" : "1. **Tieni premuto** il quadrante e tocca **Modifica**.\n2. Scorri a sinistra fino alla schermata **Complicazioni**.\n3. Tocca uno slot, poi scorri fino a **MindfulPacer** e seleziona **Stato del monitoraggio**."
           }
         }
       }
@@ -1295,7 +1295,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "1. Öffne die Watch App auf deinem iPhone.\n2. Tippe unten auf „Meine Watch“.\n3. Scrolle nach unten und tippe auf „Aktivität“.\n4. Deaktiviere „Erinnerungen zum Stehen“."
+            "value" : "1. Öffne die Watch-App auf deinem iPhone.\n2. Tippe unten auf „Meine Watch“.\n3. Scrolle nach unten und tippe auf „Aktivität“.\n4. Deaktiviere „Erinnerungen zum Stehen“."
           }
         },
         "es" : {
@@ -1323,7 +1323,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : " 1. Öffne die Watch App auf deinem iPhone.\n2. Tippe  auf „Meine Watch“.\n3. Tippe auf „Mitteilungen“.\n4. Wähle „Aktivität“.\n5. Schalte „Mitteilungen zu Aktivitäten“ aus."
+            "value" : "1. Öffne die Watch-App auf deinem iPhone.\n2. Tippe auf „Meine Watch“.\n3. Tippe auf „Mitteilungen“.\n4. Wähle „Aktivität“.\n5. Schalte „Mitteilungen zu Aktivitäten“ aus."
           }
         },
         "es" : {
@@ -1371,6 +1371,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1. Apri l'app Watch sul tuo iPhone.\n2. Tocca \"Il mio orologio\".\n3. Tocca \"Notifiche\".\n4. Seleziona \"Attività\".\n5. Disattiva \"Promemoria allenamento\"."
+          }
+        }
+      }
+    },
+    "1H" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Std."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 h"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 h"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 h"
           }
         }
       }
@@ -1433,6 +1461,34 @@
         }
       }
     },
+    "2H" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 Std."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 h"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 h"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "2 h"
+          }
+        }
+      }
+    },
     "4 Hours" : {
       "localizations" : {
         "de" : {
@@ -1485,6 +1541,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "5 Minuti"
+          }
+        }
+      }
+    },
+    "6M" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 M"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 M"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 M"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "6 M"
           }
         }
       }
@@ -1579,7 +1663,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein sanfter Anstoß zum Innehalten."
+            "value" : "Ein sanfter Anstoss zum Innehalten."
           }
         },
         "es" : {
@@ -2825,6 +2909,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si è verificato un errore inatteso. Riavvia l'app."
+          }
+        }
+      }
+    },
+    "An unknown error occurred. Please try again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein unbekannter Fehler ist aufgetreten. Bitte versuche es erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se produjo un error desconocido. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une erreur inconnue s’est produite. Veuillez réessayer."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si è verificato un errore sconosciuto. Riprova."
           }
         }
       }
@@ -4254,6 +4366,90 @@
         }
       }
     },
+    "Choose the Interval" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervall wählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige el intervalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir l’intervalle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli l’intervallo"
+          }
+        }
+      }
+    },
+    "Choose the Measurement Type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Messtyp wählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige el tipo de medición"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir le type de mesure"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli il tipo di misurazione"
+          }
+        }
+      }
+    },
+    "Choose the Reminder Type" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erinnerungstyp wählen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige el tipo de recordatorio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisir le type de rappel"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli il tipo di promemoria"
+          }
+        }
+      }
+    },
     "Choose to keep MindfulPacer open during a session." : {
       "localizations" : {
         "de" : {
@@ -4399,7 +4595,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließen"
+            "value" : "Schliessen"
           }
         },
         "es" : {
@@ -5357,6 +5553,34 @@
         }
       }
     },
+    "D" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "T"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "D"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "G"
+          }
+        }
+      }
+    },
     "Dancing" : {
       "localizations" : {
         "de" : {
@@ -5616,6 +5840,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Data"
+          }
+        }
+      }
+    },
+    "Date Range" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitraum"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Período"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Période"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Periodo"
           }
         }
       }
@@ -6745,7 +6997,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reflexion anpassen"
+            "value" : "Reflexion ändern"
           }
         },
         "es" : {
@@ -6773,7 +7025,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Erinnerung anpassen"
+            "value" : "Erinnerung ändern"
           }
         },
         "es" : {
@@ -6890,7 +7142,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Energie- und Aktvitätsmanagement"
+            "value" : "Energie- und Aktivitätsmanagement"
           }
         },
         "es" : {
@@ -7317,6 +7569,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le esportazioni vengono create localmente e condivise tramite il selettore di file di sistema."
+          }
+        }
+      }
+    },
+    "Failed to decode the roadmap data." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Roadmap-Daten konnten nicht gelesen werden."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron leer los datos de la hoja de ruta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de lire les données de la feuille de route."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile leggere i dati della roadmap."
           }
         }
       }
@@ -8395,7 +8675,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comment te sens-tu ?"
+            "value" : "Comment vous sentez-vous ?"
           }
         },
         "it" : {
@@ -8691,6 +8971,34 @@
         }
       }
     },
+    "In Progress" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Arbeit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En curso"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En cours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In corso"
+          }
+        }
+      }
+    },
     "Includes background refresh, missed reflection, notification throttle, and device mode state." : {
       "localizations" : {
         "de" : {
@@ -8837,7 +9145,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Installation auf der Apple Watch\n"
+            "value" : "Installation auf der Apple Watch"
           }
         },
         "es" : {
@@ -9152,7 +9460,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App im Vordergrund verbraucht mehr Akku. Die Überwachung kann weiterlaufen, wenn du dein Handgelenk senkst."
+            "value" : "Die App im Vordergrund verbraucht mehr Akku. Das Monitoring kann weiterlaufen, wenn du dein Handgelenk senkst."
           }
         },
         "en" : {
@@ -9164,13 +9472,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantener la app en primer plano consume más batería. La monitorización puede continuar al bajar la muñeca."
+            "value" : "Mantener la app en primer plano consume más batería. El monitoreo puede continuar al bajar la muñeca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Garder l’app au premier plan consomme plus de batterie. Le suivi peut continuer lorsque vous baissez le poignet."
+            "value" : "Garder l’app au premier plan consomme plus de batterie. Le monitoring peut continuer lorsque vous baissez le poignet."
           }
         },
         "it" : {
@@ -9473,6 +9781,34 @@
         }
       }
     },
+    "Light Reminder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leichte Erinnerung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio ligero"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel léger"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promemoria leggero"
+          }
+        }
+      }
+    },
     "Live data syncing across devices." : {
       "localizations" : {
         "de" : {
@@ -9730,6 +10066,34 @@
         }
       }
     },
+    "M" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M"
+          }
+        }
+      }
+    },
     "Main Features" : {
       "localizations" : {
         "de" : {
@@ -9776,7 +10140,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fais une place à la réflexion avec des rappels adaptés à ta journée."
+            "value" : "Faites de la place à la réflexion avec des rappels adaptés à votre journée."
           }
         },
         "it" : {
@@ -9937,6 +10301,34 @@
         }
       }
     },
+    "MAX" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAX"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MÁX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAX"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MAX"
+          }
+        }
+      }
+    },
     "Measurement" : {
       "localizations" : {
         "de" : {
@@ -10045,6 +10437,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Medio"
+          }
+        }
+      }
+    },
+    "Medium Reminder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittlere Erinnerung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio medio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel moyen"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promemoria medio"
           }
         }
       }
@@ -10243,6 +10663,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Min"
+          }
+        }
+      }
+    },
+    "MIN" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIN"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MÍN"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIN"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIN"
           }
         }
       }
@@ -10514,7 +10962,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MindfulPacer ist kein medizinisches Produkt und bietet keine medizinischen Dienstleistungen wie Diagnose, Heilung, Linderung, Vorbeugung oder Behandlung einer Krankheit oder eines medizinischen Zustands. MindfulPacer ist kein Ersatz für die Behandlung durch medizinische Fachkräfte. Du solltest immer einen Arzt oder Ärztin konsultieren, bevor du medizinische Entscheidungen triffst."
+            "value" : "MindfulPacer ist ein Spin-off-Projekt der Universität Zürich, entwickelt vom Human Aspects of Software Engineering Lab.\n\nMindfulPacer ist kein medizinisches Produkt und bietet keine medizinischen Dienstleistungen wie Diagnose, Heilung, Linderung, Vorbeugung oder Behandlung einer Krankheit oder eines medizinischen Zustands. MindfulPacer ist kein Ersatz für die Behandlung durch medizinische Fachkräfte. Du solltest immer einen Arzt oder Ärztin konsultieren, bevor du medizinische Entscheidungen triffst."
           }
         },
         "es" : {
@@ -10730,7 +11178,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pendientes"
+            "value" : "Perdidas"
           }
         },
         "fr" : {
@@ -10742,7 +11190,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Perse"
+            "value" : "Mancate"
           }
         }
       }
@@ -11318,6 +11766,34 @@
         }
       }
     },
+    "No activities available" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Aktivitäten verfügbar"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay actividades disponibles"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune activité disponible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna attività disponibile"
+          }
+        }
+      }
+    },
     "No Articles Yet" : {
       "localizations" : {
         "de" : {
@@ -11554,6 +12030,34 @@
         }
       }
     },
+    "No internet connection. Please check your Wi-Fi or cellular network." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Internetverbindung. Bitte prüfe dein WLAN oder Mobilfunknetz."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay conexión a Internet. Comprueba tu red Wi-Fi o móvil."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune connexion Internet. Veuillez vérifier votre réseau Wi-Fi ou cellulaire."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna connessione a Internet. Controlla la rete Wi-Fi o cellulare."
+          }
+        }
+      }
+    },
     "No Interval Selected" : {
       "extractionState" : "stale",
       "localizations" : {
@@ -11759,7 +12263,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Reflektionen entsprechen nicht den aktuellen Filterkriterien."
+            "value" : "Keine Reflexionen entsprechen deinen aktuellen Filterkriterien."
           }
         },
         "es" : {
@@ -12037,6 +12541,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nessuna sotto-attività disponibile"
+          }
+        }
+      }
+    },
+    "No summary" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Zusammenfassung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin resumen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résumé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessun riepilogo"
           }
         }
       }
@@ -12411,7 +12943,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Observe ce que tu ressens, une réflexion à la fois."
+            "value" : "Observez ce que vous ressentez, une réflexion à la fois."
           }
         },
         "it" : {
@@ -12666,7 +13198,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre MindfulPacer en tu iPhone para revisar tus reflexiones pendientes."
+            "value" : "Abre MindfulPacer en tu iPhone para revisar tus reflexiones perdidas."
           }
         },
         "fr" : {
@@ -12959,7 +13491,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Außerhalb des Bereichs"
+            "value" : "Ausserhalb des Bereichs"
           }
         },
         "es" : {
@@ -13072,7 +13604,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überwachung pausieren"
+            "value" : "Monitoring pausieren"
           }
         },
         "en" : {
@@ -13084,19 +13616,47 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pausar monitorización"
+            "value" : "Pausar monitoreo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mettre le suivi en pause"
+            "value" : "Mettre le monitoring en pause"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sospendi monitoraggio"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pausa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In pausa"
           }
         }
       }
@@ -13630,7 +14190,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bitte wähle aus, in welchem Modus du MindfulPacer verwenden möchtest. Du kannst den Modus in den Einstellungen jederzeit ändern. "
+            "value" : "Bitte wähle aus, in welchem Modus du MindfulPacer verwenden möchtest. Du kannst den Modus in den Einstellungen jederzeit ändern."
           }
         },
         "es" : {
@@ -14005,6 +14565,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leggere le notizie"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Listo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prêt"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto"
           }
         }
       }
@@ -14578,7 +15166,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zusammenfassung Erinnerung"
+            "value" : "Übersicht"
           }
         },
         "es" : {
@@ -14980,7 +15568,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Überwachung fortsetzen"
+            "value" : "Monitoring fortsetzen"
           }
         },
         "en" : {
@@ -14992,13 +15580,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reanudar monitorización"
+            "value" : "Reanudar monitoreo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprendre le suivi"
+            "value" : "Reprendre le monitoring"
           }
         },
         "it" : {
@@ -15015,7 +15603,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze die Überwachung unter Steuerung fort, um neue Messwerte zu erfassen."
+            "value" : "Setze das Monitoring unter Steuerung fort, um neue Messwerte zu erfassen."
           }
         },
         "en" : {
@@ -15027,13 +15615,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reanuda la monitorización desde Controles para obtener nuevas lecturas."
+            "value" : "Reanuda el monitoreo desde Controles para obtener nuevas lecturas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reprenez le suivi depuis Commandes pour recueillir de nouvelles mesures."
+            "value" : "Reprenez le monitoring depuis Commandes pour recueillir de nouvelles mesures."
           }
         },
         "it" : {
@@ -15419,7 +16007,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sehe den Status deines Monitoring auf einen Blick mit einer Komplikation."
+            "value" : "Sieh den Status deines Monitorings auf einen Blick mit einer Komplikation."
           }
         },
         "es" : {
@@ -15466,6 +16054,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Seleziona"
+          }
+        }
+      }
+    },
+    "Select a measurement type to see the available intervals." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle einen Messtyp, um die verfügbaren Intervalle zu sehen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona un tipo de medición para ver los intervalos disponibles."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sélectionnez un type de mesure pour voir les intervalles disponibles."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seleziona un tipo di misurazione per vedere gli intervalli disponibili."
           }
         }
       }
@@ -15825,7 +16441,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Setze einen Schwellenwert, der eine Erinnerung auslöst, wenn er für ein bestimmtes Intervall erreicht wird. Bitte wenden Sie sich an Ihren Arzt oder Therapeuten, wenn Sie unsicher sind, welchen Schwellenwert Sie festlegen sollen."
+            "value" : "Setze einen Schwellenwert, der eine Erinnerung auslöst, wenn er für ein bestimmtes Intervall erreicht wird. Wende dich an deine medizinische Fachperson, wenn du unsicher bist, welchen Schwellenwert du festlegen sollst."
           }
         },
         "es" : {
@@ -15844,6 +16460,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Imposta una soglia che attiva un promemoria quando viene raggiunta per un intervallo specificato. Consulta il tuo professionista sanitario se non sei sicuro della soglia da impostare."
+          }
+        }
+      }
+    },
+    "Set the Threshold" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schwellenwert festlegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Establece el umbral"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Définir le seuil"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imposta la soglia"
           }
         }
       }
@@ -16446,7 +17090,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sortieren"
+            "value" : "Sortierung"
           }
         },
         "es" : {
@@ -16848,6 +17492,34 @@
         }
       }
     },
+    "Strong Reminder" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starke Erinnerung"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recordatorio fuerte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rappel fort"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Promemoria forte"
+          }
+        }
+      }
+    },
     "Strong symptom" : {
       "localizations" : {
         "de" : {
@@ -16882,7 +17554,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unteraktivität"
+            "value" : "Unteraktivitäten"
           }
         },
         "es" : {
@@ -17433,7 +18105,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prends un moment pour réfléchir à ta journée."
+            "value" : "Prenez un moment pour réfléchir à votre journée."
           }
         },
         "it" : {
@@ -17710,7 +18382,6 @@
     },
     "The current heart rate (in beats per minute, BPM), as detected by the Apple Watch, must stay at or above the threshold for a Reminder to be triggered.\n\nPlease note that such thresholds for pacing and managing your activity are highly individual. We recommend to experiment with different (and several) thresholds to identify what works best for you. One starting point could be (220 - AgeInYears) * 0.5. For example, a 40-year old person would set a threshold as (220-40)*0.5=90 beats per minute." : {
       "comment" : "A description of the heart rate threshold feature.",
-      "extractionState" : "stale",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -17769,7 +18440,6 @@
       }
     },
     "The current step count, as detected by the Apple Watch, must stay at or above the threshold for a Reminder to be triggered.\n\nFor example: Completing more than 2000 steps in 30 minutes.\n\nPlease note that you can set the interval on the next page." : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17827,7 +18497,6 @@
       }
     },
     "The period during which the heart rate, as measured by the Apple Watch, must stay at or above the specified threshold for the Reminder to be triggered.\n\nFor example: Do a quick reflection when the detected heart rate is greater than 120 for 30 seconds or longer." : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -17856,7 +18525,6 @@
       }
     },
     "The period during which the total number of steps, as measured by the Apple Watch, must stay at or above the threshold for the Reminder to be triggered.\n\nFor example: Do a quick reflection when completing 2000 or more steps within 30 minutes." : {
-      "extractionState" : "stale",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -18736,12 +19404,40 @@
         }
       }
     },
+    "To Be Decided" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch offen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Por definir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À définir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Da definire"
+          }
+        }
+      }
+    },
     "To use “iPhone + Apple Watch”, install and set up the MindfulPacer Watch app first." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Um \"iPhone + Apple Watch\" zu nutzen, installiere zuerst die MindfulPacer Watch app und richte diese ein. "
+            "value" : "Um „iPhone + Apple Watch“ zu nutzen, installiere zuerst die MindfulPacer Watch-App und richte sie ein."
           }
         },
         "es" : {
@@ -18781,7 +19477,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "aujourd'hui"
+            "value" : "auj."
           }
         },
         "it" : {
@@ -19192,6 +19888,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "due ore"
+          }
+        }
+      }
+    },
+    "Unable to fetch the roadmap. Please try again later." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Roadmap konnte nicht geladen werden. Bitte versuche es später erneut."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo cargar la hoja de ruta. Inténtalo de nuevo más tarde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible de charger la feuille de route. Veuillez réessayer plus tard."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossibile caricare la roadmap. Riprova più tardi."
           }
         }
       }
@@ -20121,7 +20845,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : " Visuelle Korrelation von Aktivitäten, Energieniveaus und Reflexionen"
+            "value" : "Visuelle Korrelation von Aktivitäten, Energieniveaus und Reflexionen"
           }
         },
         "es" : {
@@ -20140,6 +20864,34 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Correla visivamente attività, livelli di energia e riflessioni"
+          }
+        }
+      }
+    },
+    "W" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "W"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "S"
           }
         }
       }
@@ -20409,7 +21161,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir benötigen die Health-Berechtigung, um Schritte und die Herzfrequenz auszulesen.\n"
+            "value" : "Wir benötigen die Health-Berechtigung, um Schritte und die Herzfrequenz auszulesen."
           }
         },
         "es" : {
@@ -20469,7 +21221,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trage deine Watch eng anliegend. Während der Überwachung erscheinen hier neue Messwerte."
+            "value" : "Trage deine Watch eng anliegend. Während des Monitorings erscheinen hier neue Messwerte."
           }
         },
         "en" : {
@@ -20481,13 +21233,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lleva el Watch bien ajustado. Las nuevas lecturas aparecerán aquí mientras la monitorización esté activa."
+            "value" : "Lleva el Watch bien ajustado. Las nuevas lecturas aparecerán aquí mientras el monitoreo esté activo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Portez votre Watch bien ajustée. De nouvelles mesures apparaîtront ici pendant le suivi."
+            "value" : "Portez votre Watch bien ajustée. De nouvelles mesures apparaîtront ici pendant le monitoring."
           }
         },
         "it" : {
@@ -20878,6 +21630,34 @@
         }
       }
     },
+    "Y" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A"
+          }
+        }
+      }
+    },
     "Yoga" : {
       "localizations" : {
         "de" : {
@@ -21085,7 +21865,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bei weiteren Fragen kannst du dich an folgende E-Mail-Adresse wenden: **support@mindfulpacer.ch**\n"
+            "value" : "Bei weiteren Fragen kannst du dich an folgende E-Mail-Adresse wenden: **support@mindfulpacer.ch**"
           }
         },
         "es" : {
@@ -21202,7 +21982,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast keine verpassten Reflexionen. "
+            "value" : "Du hast keine verpassten Reflexionen."
           }
         },
         "es" : {
@@ -21221,6 +22001,62 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Non hai riflessioni mancate."
+          }
+        }
+      }
+    },
+    "You have %lld new missed reflections waiting for you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld neue verpasste Reflexionen warten auf dich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes %lld nuevas reflexiones perdidas esperándote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nouvelles réflexions manquées vous attendent."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld nuove riflessioni mancate ti aspettano."
+          }
+        }
+      }
+    },
+    "You have 1 new missed reflection waiting for you." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine neue verpasste Reflexion wartet auf dich."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes 1 nueva reflexión perdida esperándote."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une nouvelle réflexion manquée vous attend."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una nuova riflessione mancata ti aspetta."
           }
         }
       }
@@ -21256,12 +22092,40 @@
         }
       }
     },
+    "You Have Missed Reflections" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast verpasste Reflexionen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tienes reflexiones perdidas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez des réflexions manquées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hai riflessioni mancate"
+          }
+        }
+      }
+    },
     "You have not created any reflections." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast keine Reflexionen erstellt. "
+            "value" : "Du hast keine Reflexionen erstellt."
           }
         },
         "es" : {
@@ -21405,7 +22269,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deine Apple Watch ist nicht mit diesem iPhone gekoppelt.\n"
+            "value" : "Deine Apple Watch ist nicht mit diesem iPhone gekoppelt."
           }
         },
         "es" : {
