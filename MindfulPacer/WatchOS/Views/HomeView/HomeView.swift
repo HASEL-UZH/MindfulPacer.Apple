@@ -70,6 +70,7 @@ struct HomeView: View {
             if state != .none { showsControls = false }
         }
         .onChange(of: scenePhase) { _, phase in
+            viewModel.setAppActive(phase == .active)
             if phase == .active {
                 viewModel.refreshHighlights()
                 viewModel.refreshMonitoringState()

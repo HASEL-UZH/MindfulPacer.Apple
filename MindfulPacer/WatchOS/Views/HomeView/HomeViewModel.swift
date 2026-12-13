@@ -75,7 +75,11 @@ class HomeViewModel {
     }
 
     var hasHeartRateData: Bool { !heartRateSamples.isEmpty }
-    var hasStepsData: Bool { !hourlyStepData.isEmpty }
+    /// A flat line at zero only means something while monitoring runs; otherwise the empty state says why there are no steps.
+    var hasStepsData: Bool {
+        guard !hourlyStepData.isEmpty, statusMessage != .permissionDenied else { return false }
+        return (isMonitoring && !isManuallyPaused) || hourlyStepData.contains { $0.steps > 0 }
+    }
 
     func emptyState(for metric: ChartMetric) -> ChartEmptyState {
         if statusMessage == .permissionDenied {
@@ -177,6 +181,8 @@ class HomeViewModel {
     }
 
     private var refreshTimer: Timer?
+    private var stepsChartTimer: Timer?
+    private var isAppActive = true
     private var cancellables = Set<AnyCancellable>()
     
     init() {
@@ -281,9 +287,6 @@ class HomeViewModel {
 
         refreshTimer = Timer.scheduledTimer(withTimeInterval: 300.0, repeats: true) { [weak self] _ in
             Task {
-                if await self?.selectedTab == .stepsChart {
-                    await self?.fetchChartData()
-                }
                 await self?.fetchTodaysSteps()
                 await self?.updateBattery()
                 await self?.fetchMissedReflections()
@@ -357,10 +360,28 @@ class HomeViewModel {
         switch tab {
         case .heartRateChart:
             heartRateSamples = Services.shared.monitorService.recentHeartRateSamples
-        case .stepsChart:
-            Task { await fetchChartData() }
         default:
             break
+        }
+        updateStepsChartRefresh()
+    }
+
+    /// Called whenever the scene phase changes; the steps chart only refreshes while the wrist is up.
+    func setAppActive(_ isActive: Bool) {
+        guard usesLiveServices else { return }
+        isAppActive = isActive
+        updateStepsChartRefresh()
+    }
+
+    /// The Watch saves steps to Apple Health every few minutes. While the steps page is on screen, reload the chart
+    /// right away and then every minute, so new steps show up without leaving the page.
+    private func updateStepsChartRefresh() {
+        stepsChartTimer?.invalidate()
+        stepsChartTimer = nil
+        guard isAppActive, selectedTab == .stepsChart else { return }
+        Task { await fetchChartData() }
+        stepsChartTimer = Timer.scheduledTimer(withTimeInterval: 60, repeats: true) { [weak self] _ in
+            Task { await self?.fetchChartData() }
         }
     }
     
